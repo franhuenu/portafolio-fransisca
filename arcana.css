@@ -1,0 +1,332 @@
+/* ARCANA conserva el cuaderno y la galería compartidos; solo define su diagramación. */
+.arcana-page .detail-resources {
+  top: 53vh;
+  row-gap: 4vh;
+}
+
+.arcana-records,
+.arcana-primary,
+.arcana-guards,
+.arcana-copy,
+.arcana-research-copy,
+.arcana-reference,
+.arcana-publication,
+.arcana-publication-copy {
+  position: absolute;
+  margin: 0;
+}
+
+.arcana-records {
+  top: 14.7vh;
+  left: calc(41.4vw - var(--detail-content-left));
+  display: grid;
+  gap: 0.8vh;
+  width: 14.6vw;
+}
+
+.arcana-records img,
+.arcana-guards > img,
+.arcana-publication > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.arcana-primary {
+  top: 14.72vh;
+  left: calc(56.98vw - var(--detail-content-left));
+  width: 35.78vw;
+}
+
+.arcana-primary-frame {
+  aspect-ratio: 687 / 416;
+}
+
+.arcana-primary-frame img,
+.arcana-reference-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arcana-primary figcaption,
+.arcana-guards figcaption,
+.arcana-reference figcaption,
+.arcana-publication figcaption {
+  color: #777;
+  font-size: 0.72em;
+  line-height: 1.4;
+}
+
+.arcana-primary figcaption {
+  margin-top: 2vh;
+  text-align: right;
+}
+
+.arcana-guards {
+  top: max(60.55vh, calc(15.5vh + 14.18vw + 36px));
+  left: calc(33.8vw - var(--detail-content-left));
+  width: 22.55vw;
+}
+
+.arcana-guards figcaption {
+  width: 97.2%;
+  margin-top: 1.6vh;
+}
+
+.arcana-copy {
+  top: max(69.44vh, calc(14.72vh + 21.67vw + 90px));
+  left: calc(64.27vw - var(--detail-content-left));
+  width: 28.6vw;
+}
+
+.arcana-copy p {
+  margin: 1.8vh 0 0 5.2vw;
+  color: #373735;
+  font-size: 1.08em;
+  line-height: 1.32;
+}
+
+.arcana-investigation > .detail-screen-content {
+  --arcana-tate-top: max(45.65vh, calc(27.96vh + 7.4em + 24px));
+}
+
+.arcana-research-copy {
+  top: 27.96vh;
+  left: calc(45.05vw - var(--detail-content-left));
+  width: 23.44vw;
+  color: #373735;
+  font-size: 1.04em;
+  line-height: 1.32;
+  text-align: right;
+}
+
+.arcana-reference--tate {
+  top: var(--arcana-tate-top);
+  left: calc(44.8vw - var(--detail-content-left));
+  width: 14vw;
+}
+
+/* El archivo incluye margen transparente superior y derecho alrededor de la fotografía. */
+.arcana-tate-frame {
+  position: relative;
+  aspect-ratio: 266 / 198;
+  overflow: hidden;
+}
+
+.arcana-tate-frame img {
+  position: absolute;
+  top: -17.1717%;
+  left: 0;
+  display: block;
+  width: 109.0226%;
+  height: auto;
+  max-width: none;
+}
+
+.arcana-reference--tate figcaption {
+  position: absolute;
+  right: calc(100% + 0.6vw);
+  top: 11.9vh;
+  width: 9.85vw;
+  text-align: right;
+}
+
+.arcana-reference--smithsonian {
+  top: max(65.74vh, calc(var(--arcana-tate-top) + 10.42vw + 16px));
+  left: calc(34.1vw - var(--detail-content-left));
+  width: 24.74vw;
+}
+
+.arcana-reference-frame {
+  aspect-ratio: 475 / 198;
+}
+
+.arcana-reference--smithsonian figcaption {
+  margin-top: 1.4vh;
+}
+
+.arcana-publication {
+  top: 12.5vh;
+  left: calc(68.75vw - var(--detail-content-left));
+  width: 26.15vw;
+}
+
+.arcana-publication figcaption {
+  position: absolute;
+  text-align: right;
+  top: 49.26vh;
+  left: 15vw;
+  width: 8.7vw;
+}
+
+.arcana-publication-copy {
+  top: max(76.57vh, calc(12.5vh + 34.87vw + 24px));
+  left: calc(68.49vw - var(--detail-content-left));
+  width: 23.18vw;
+  color: #373735;
+  font-size: 1.04em;
+  line-height: 1.32;
+  text-align: right;
+}
+
+/* Las clases y el JavaScript de la galería pertenecen al componente existente. */
+.arcana-page .book-gallery {
+  top: 14vh;
+  left: calc(31.72vw - var(--detail-content-left));
+  width: 58.8vw;
+}
+
+.arcana-page .book-gallery-main {
+  width: 79.4%;
+  transform: none;
+}
+
+.arcana-page .gallery-image-stage,
+.arcana-page .gallery-thumbnail {
+  aspect-ratio: 1137 / 574;
+}
+
+.arcana-page .gallery-caption {
+  min-height: 3.2em;
+  margin-top: 1.8vh;
+  text-align: right;
+}
+
+.arcana-page .gallery-thumbnails {
+  width: 81.5%;
+  gap: 0.5vw;
+  margin-top: 3.55vh;
+}
+
+@media (max-width: 1100px), (max-aspect-ratio: 6/5) {
+  .arcana-presentation > .detail-screen-content,
+  .arcana-investigation > .detail-screen-content {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-content: start;
+    align-items: start;
+    gap: 18px;
+    padding: max(112px, 15vh) 5.6vw 0 1.8vw;
+  }
+
+  .arcana-presentation > .detail-screen-content {
+    grid-template-areas: "records primary" "guards guards" "summary summary";
+  }
+
+  .arcana-investigation > .detail-screen-content {
+    grid-template-areas: "research research" "tate publication" "smithsonian smithsonian" "publication-copy publication-copy";
+  }
+
+  .arcana-records,
+  .arcana-primary,
+  .arcana-guards,
+  .arcana-copy,
+  .arcana-research-copy,
+  .arcana-reference,
+  .arcana-publication,
+  .arcana-publication-copy {
+    position: static;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .arcana-records { grid-area: records; gap: 8px; }
+  .arcana-primary { grid-area: primary; }
+  .arcana-guards { grid-area: guards; }
+  .arcana-copy { grid-area: summary; }
+  .arcana-research-copy { grid-area: research; }
+  .arcana-reference--tate { grid-area: tate; }
+  .arcana-reference--smithsonian { grid-area: smithsonian; }
+  .arcana-publication { grid-area: publication; }
+  .arcana-publication-copy { grid-area: publication-copy; }
+
+  .arcana-primary-frame,
+  .arcana-reference-frame {
+    aspect-ratio: auto;
+  }
+
+  .arcana-primary-frame img,
+  .arcana-reference-frame img {
+    height: auto;
+    object-fit: contain;
+  }
+
+  .arcana-guards > img {
+    max-height: min(22dvh, 260px);
+    object-position: left center;
+  }
+
+  .arcana-guards figcaption {
+    width: 100%;
+  }
+
+  .arcana-primary figcaption,
+  .arcana-guards figcaption,
+  .arcana-reference figcaption,
+  .arcana-publication figcaption {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    font-size: 0.72em;
+    text-align: left;
+  }
+
+  .arcana-copy p,
+  .arcana-research-copy,
+  .arcana-publication-copy {
+    font-size: 1em;
+    line-height: 1.4;
+    text-align: left;
+  }
+
+  .arcana-copy p {
+    margin: 14px 0 0;
+  }
+
+  .arcana-publication > img {
+    max-height: 22dvh;
+    object-position: right center;
+  }
+
+  .arcana-page .book-gallery {
+    position: static;
+    width: 100%;
+    padding: max(112px, 15vh) 5.6vw 0 1.8vw;
+  }
+
+  .arcana-page .book-gallery-main {
+    width: 100%;
+    transform: none;
+  }
+
+  .arcana-page .gallery-caption {
+    margin-top: 12px;
+  }
+
+  .arcana-page .gallery-thumbnails {
+    width: 100%;
+    gap: 8px;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .arcana-page .detail-resources {
+    top: max(272px, 43svh);
+    row-gap: 4px;
+  }
+
+  .arcana-presentation > .detail-screen-content,
+  .arcana-investigation > .detail-screen-content,
+  .arcana-page .book-gallery {
+    gap: 16px;
+    padding: max(112px, 16svh) 4vw 0 14px;
+  }
+
+  .arcana-page .gallery-thumbnails {
+    gap: 6px;
+  }
+}

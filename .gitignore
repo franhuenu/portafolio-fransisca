@@ -1,0 +1,22 @@
+# Archivos del alojamiento y copias locales de publicación
+.openai/
+.sites/
+
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+.aws/
+.codex/
+.agents/
+
+# Archivos generados
+node_modules/
+dist/
+build/
+*.log
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+Desktop.ini

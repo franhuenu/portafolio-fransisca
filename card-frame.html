@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#e9e7e4">
+    <meta name="description" content="CARD FRAME, proyecto UX/UI de Fransisca Huenullán: desde el fanzine Data Emocional hasta una experiencia digital de naipes personalizables.">
+    <title>CARD FRAME — Fransisca Huenullán</title>
+    <link rel="stylesheet" href="style.css?v=34">
+    <link rel="stylesheet" href="project-detail.css?v=10">
+    <link rel="stylesheet" href="card-frame.css?v=3">
+    <script src="project-detail.js?v=2" defer></script>
+    <script src="project-scroll.js?v=6" defer></script>
+    <script src="project-fit.js?v=4" defer></script>
+  </head>
+  <body class="project-detail-page card-frame-page is-projects">
+    <div class="paper" aria-hidden="true"></div>
+    <img class="shadows" src="assets_images/Copia de Solemne 02_Manual de Marca_Fransisca Huenullán (1).png" alt="" aria-hidden="true">
+    <img class="project-shadows" src="assets_images/Copia de Solemne 02_Manual de Marca_Fransisca Huenullán (5).png" alt="" aria-hidden="true">
+    <img class="binding" src="assets_icons/anillado-francisca.svg" alt="" aria-hidden="true">
+
+    <a class="brand" href="index.html#inicio" aria-label="Fransisca Huenullán, inicio">
+      <img src="assets_icons/isotipo_pulso.svg" alt="">
+    </a>
+
+    <nav class="navigation" aria-label="Navegación principal">
+      <div class="navigation-projects">
+        <button class="navigation-projects-trigger" type="button" aria-current="page" aria-expanded="false" aria-controls="project-submenu">PROYECTOS</button>
+        <ul class="project-submenu" id="project-submenu" aria-label="Categorías de proyectos" hidden>
+          <li><a href="index.html?categoria=uxui#proyectos" data-project-menu-category="uxui" class="is-current" aria-current="true">UX/UI</a></li>
+          <li><a href="index.html?categoria=editorial#proyectos" data-project-menu-category="editorial">EDITORIAL</a></li>
+          <li><a href="index.html?categoria=branding#proyectos" data-project-menu-category="branding">BRANDING</a></li>
+        </ul>
+      </div>
+      <a href="index.html#sobre-mi">SOBRE MÍ</a>
+      <a href="#contactos">CONTACTOS</a>
+    </nav>
+
+    <main class="project-detail" aria-label="Proyecto CARD FRAME">
+      <aside class="detail-sidebar" aria-label="Información de CARD FRAME">
+        <dl class="detail-team">
+          <dt>Autoría</dt>
+          <dd>Fransisca Huenullán</dd>
+        </dl>
+        <dl class="detail-resources">
+          <dt>Herramientas</dt>
+          <dd>Adobe Illustrator<br>Adobe Photoshop<br>P5.js</dd>
+          <dt>Institución</dt>
+          <dd>UNIACC, proyecto universitario</dd>
+          <dt>Año</dt>
+          <dd>2025</dd>
+        </dl>
+      </aside>
+
+      <nav class="project-end-navigation" aria-label="Navegación entre proyectos" hidden inert>
+        <a class="project-end-link project-end-link--next" href="arcana.html" aria-label="Ver siguiente proyecto: Arcana">VER SIGUIENTE PROYECTO <span aria-hidden="true">→</span></a>
+        <a class="project-end-link project-end-link--home" href="index.html#inicio"><span aria-hidden="true">←</span> VOLVER AL INICIO</a>
+      </nav>
+
+      <div class="detail-window" tabindex="0" aria-label="Pantallas de CARD FRAME. Usa las flechas para desplazarte horizontalmente">
+        <div class="detail-track">
+          <section class="detail-screen card-frame-editorial" id="data-emocional" aria-labelledby="card-frame-title">
+            <div class="detail-screen-content">
+              <figure class="card-frame-open-book" data-project-fit>
+                <img src="assets_images/Imagen de ChatGPT 12 nov 2026, 01_45_42.png" alt="Libro Data Emocional abierto en las páginas Exploraciones, con encuadernación australiana" width="1448" height="1086">
+                <figcaption>Pieza gráfica editorial Data Emocional, con encuadernación australiana.</figcaption>
+              </figure>
+
+              <div class="card-frame-covers" role="group" aria-label="Portada y contraportada de Data Emocional" data-project-fit>
+                <figure class="card-frame-cover card-frame-cover--front">
+                  <div class="card-frame-cover-art">
+                    <img src="assets_images/Imagen de ChatGPT 12 nov 2026, 01_44_44.png" alt="Portada Data Emocional con collage tipográfico y registro de emociones" width="1024" height="1536">
+                  </div>
+                  <figcaption>Portada Data Emocional.</figcaption>
+                </figure>
+                <figure class="card-frame-cover card-frame-cover--back">
+                  <div class="card-frame-cover-art">
+                    <img src="assets_images/Imagen de ChatGPT 12 nov 2026, 01_45_13.png" alt="Contraportada Data Emocional con texto editorial y una ficha azul" width="1024" height="1536">
+                  </div>
+                  <figcaption>Contraportada Data Emocional.</figcaption>
+                </figure>
+              </div>
+
+              <section class="card-frame-copy" aria-labelledby="card-frame-title" data-project-fit>
+                <div class="detail-heading">
+                  <span>Proyecto</span>
+                  <h1 id="card-frame-title">CARD FRAME</h1>
+                </div>
+                <p>El proyecto nace de un registro de emociones y sentimientos, transformado en un fanzine experimental titulado Data Emocional, cuya propuesta gráfica y editorial dio origen a la experiencia interactiva digital.</p>
+              </section>
+            </div>
+          </section>
+
+          <section class="detail-screen card-frame-digital" id="desarrollo" aria-label="Desarrollo digital de CARD FRAME" aria-hidden="true" inert>
+            <div class="detail-screen-content">
+              <figure class="card-frame-demo" data-project-fit>
+                <video class="project-detail-video" controls loop playsinline preload="auto" width="636" height="390" aria-label="Demostración de la interfaz interactiva de Card Frame">
+                  <source src="assets_images/Grabación 2026-11-11 235422.mp4" type="video/mp4">
+                  Tu navegador no puede reproducir el video de demostración de CARD FRAME.
+                </video>
+                <figcaption>Demostración del funcionamiento de la interfaz interactiva de Card Frame.</figcaption>
+              </figure>
+
+              <figure class="card-frame-sketches" data-project-fit>
+                <img src="assets_images/5c772f73-5b6a-4604-9b1c-4532b6334996.jpg" alt="Bocetos manuscritos de las pantallas de inicio y menú de Card Frame" width="1500" height="955">
+                <figcaption>Bocetos de Card Frame.</figcaption>
+              </figure>
+
+              <p class="card-frame-digital-copy" data-project-fit>Data Emocional evoluciona hacia Card Frame, transformando la exploración gráfica de emociones en una experiencia digital interactiva de naipes personalizables.</p>
+            </div>
+          </section>
+
+          <section class="detail-screen card-frame-applications" id="aplicaciones" aria-label="Mockups y aplicaciones de CARD FRAME" aria-hidden="true" inert>
+            <div class="detail-screen-content">
+              <div class="card-frame-cards" role="group" aria-label="Tres cartas de CARD FRAME dispuestas de forma escalonada" data-project-fit>
+                <div class="card-frame-card card-frame-card--back">
+                  <img src="assets_images/carta por detras-8.png" alt="Reverso de una carta con la identidad de CARD FRAME" width="275" height="176">
+                </div>
+                <div class="card-frame-card card-frame-card--color">
+                  <img src="assets_images/carta-8.png" alt="As de picas con tres ilustraciones geométricas de colores" width="272" height="180">
+                </div>
+                <div class="card-frame-card card-frame-card--kings">
+                  <img src="assets_images/carta rey-8.png" alt="As de picas con tres ilustraciones de reyes" width="272" height="180">
+                </div>
+              </div>
+
+              <img class="card-frame-primary-mockup" src="assets_images/Collage recortado con póster rojo y computadora retro.png" alt="Persona interactuando con CARD FRAME en un computador retro, con las piernas sobresaliendo de la fotografía" width="1503" height="1046" data-project-fit>
+              <img class="card-frame-secondary-mockup" src="assets_images/Escena retro de cartas y emociones.png" alt="Computador retro mostrando la pantalla principal de CARD FRAME junto al fanzine y los naipes" width="1535" height="1024" data-project-fit>
+            </div>
+          </section>
+          <section class="detail-screen contact-section project-contact-screen" id="contactos" aria-label="Contactos" aria-hidden="true" inert>
+            <p class="contact-quote">“Cada palabra da forma<br>a una intención.”</p>
+            <div class="contact-content">
+              <h2 class="contact-title">CONTÁCTAME</h2>
+              <dl class="contact-details">
+                <dt class="contact-label">E-MAIL</dt>
+                <dd class="contact-value"><a href="mailto:huenullan63@gmail.com">huenullan63@gmail.com</a></dd>
+                <dt class="contact-label">REDES</dt>
+                <dd class="contact-value contact-socials">
+                  <a href="https://www.instagram.com/fihg.diseno/" target="_blank" rel="noopener noreferrer">Instagram</a>
+                  <a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a>
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                </dd>
+                <dt class="contact-label">GRÁFICA</dt>
+                <dd class="contact-value"><a href="assets_images/Diseño tipográfico sobre papel texturizado.png" download="Mockup_Francisca_Huenullan.png">Descargar</a></dd>
+              </dl>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <p class="edition">MDM — 2026</p>
+  </body>
+</html>
