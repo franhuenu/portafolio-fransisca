@@ -1,6 +1,6 @@
 /* ARCANA conserva el cuaderno y la galería compartidos; solo define su diagramación. */
 .arcana-page .detail-resources {
-  top: 53vh;
+  top: 57vh;
   row-gap: 4vh;
 }
 
@@ -174,31 +174,32 @@
 
 /* Las clases y el JavaScript de la galería pertenecen al componente existente. */
 .arcana-page .book-gallery {
-  top: 14vh;
-  left: calc(31.72vw - var(--detail-content-left));
-  width: 58.8vw;
+  top: 13.89vh;
+  left: calc(38.6vw - var(--detail-content-left));
+  width: 55.8vw;
 }
 
 .arcana-page .book-gallery-main {
-  width: 79.4%;
-  transform: none;
+  width: 71.3%;
+  margin: 0 0 0 auto;
+  transform: translateX(6vw);
 }
 
 .arcana-page .gallery-image-stage,
 .arcana-page .gallery-thumbnail {
-  aspect-ratio: 1137 / 574;
+  aspect-ratio: 1126 / 595;
 }
 
 .arcana-page .gallery-caption {
-  min-height: 3.2em;
-  margin-top: 1.8vh;
-  text-align: right;
+  min-height: 4.8em;
+  margin-top: 1.7vh;
 }
 
 .arcana-page .gallery-thumbnails {
-  width: 81.5%;
+  width: 85%;
   gap: 0.5vw;
-  margin-top: 3.55vh;
+  margin-top: 3vh;
+  transform: translateX(-4vw);
 }
 
 @media (max-width: 1100px), (max-aspect-ratio: 6/5) {
@@ -299,7 +300,7 @@
 
   .arcana-page .book-gallery-main {
     width: 100%;
-    transform: none;
+    transform: translateX(6vw);
   }
 
   .arcana-page .gallery-caption {
@@ -307,7 +308,7 @@
   }
 
   .arcana-page .gallery-thumbnails {
-    width: 100%;
+    width: 85%;
     gap: 8px;
     margin-top: 24px;
   }
@@ -315,7 +316,7 @@
 
 @media (max-width: 700px) {
   .arcana-page .detail-resources {
-    top: max(272px, 43svh);
+    top: max(300px, 48svh);
     row-gap: 4px;
   }
 

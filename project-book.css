@@ -96,7 +96,7 @@
 .book-gallery-main {
   width: 71.3%;
   margin: 0 0 0 auto;
-  transform: translateX(9vw);
+  transform: translateX(6vw);
 }
 
 .gallery-image-stage {
@@ -151,9 +151,12 @@
 
 .gallery-thumbnails {
   display: grid;
+  width: 85%;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.5vw;
+  justify-content: start;
+  gap: 0.5vw;
   margin-top: 3vh;
+  transform: translateX(-4vw);
 }
 
 .gallery-thumbnail {

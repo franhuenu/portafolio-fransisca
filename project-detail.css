@@ -22,7 +22,7 @@
   position: fixed;
   z-index: 4;
   inset: 0;
-  font-size: clamp(9px, 1.04vw, 30px);
+  font-size: clamp(8px, 0.75vw, 25px);
   pointer-events: none;
 }
 
@@ -106,12 +106,12 @@
 .detail-team {
   top: 32.2vh;
   left: 3.9vw;
-  grid-template-columns: 4.95vw minmax(0, 1fr);
+  grid-template-columns: 9.35vw minmax(0, 1fr);
   width: 19.7vw;
 }
 
 .detail-resources {
-  top: 59.2vh;
+  top: 63.2vh;
   left: 3.9vw;
   grid-template-columns: 9.35vw minmax(0, 1fr);
   row-gap: 4.2vh;
@@ -471,7 +471,7 @@ transform: translate(-4vw, -5vh);
   }
 
   .detail-sidebar {
-    font-size: clamp(8px, 2.3vw, 11px);
+    font-size: clamp(7px, 1.6vw, 10px);
   }
 
   .detail-team,
@@ -487,7 +487,7 @@ transform: translate(-4vw, -5vh);
   }
 
   .detail-resources {
-    top: max(272px, 43svh);
+    top: max(300px, 48svh);
   }
 
   .detail-resources dt:not(:first-child) {
@@ -535,12 +535,12 @@ transform: translate(-4vw, -5vh);
 .project-end-navigation {
   position: fixed;
   z-index: 4;
-  top: min(70vh, calc(100dvh - 164px));
+  top: calc(63.2vh + 3.6em + 4.2vh);
   left: 3.9vw;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4.2vh;
+  gap: calc(4.2vh + 1.35em);
   width: 19.7vw;
   margin: 0;
   padding: 0;
@@ -558,17 +558,21 @@ transform: translate(-4vw, -5vh);
   align-items: flex-start;
   gap: 0.65em;
   width: 100%;
-  min-height: 44px;
+  min-height: 0;
   max-width: 100%;
   color: #555;
   font-family: "Inter", Arial, sans-serif;
-  font-size: clamp(9px, 1.04vw, 30px);
+  font-size: clamp(8px, 0.75vw, 25px);
   line-height: 1.35;
   text-decoration: none;
   pointer-events: auto;
   transform: scale(1);
   transform-origin: left center;
   transition: color 300ms ease, transform 300ms ease;
+}
+
+.project-end-link--next {
+  top: 2.5vh;
 }
 
 .project-end-link:hover {
@@ -596,14 +600,14 @@ transform: translate(-4vw, -5vh);
 
 @media (max-width: 700px) {
   .project-end-navigation {
-    top: min(54svh, calc(100dvh - 180px));
+    top: calc(max(300px, 48svh) + 5.5em + 12px);
     left: 2vw;
-    gap: 24px;
+    gap: calc(4px + 1.35em);
     width: 16vw;
   }
 
   .project-end-link {
     gap: 0.3em;
-    font-size: clamp(8px, 2.3vw, 11px);
+    font-size: clamp(7px, 1.6vw, 10px);
   }
 }

@@ -209,7 +209,7 @@ body.is-about .about-shadows {
   min-width: calc(100% + 28px);
   margin: 0;
   padding: 12px 14px;
-  border: 1px solid rgba(39, 68, 86, 0.15);
+  border: 0;
   background: #e9e7e4 url("assets_images/Copia%20de%20Solemne%2002_Manual%20de%20Marca_Fransisca%20Huenull%C3%A1n%20(1).jpg") center / cover;
   box-shadow: 0 6px 16px rgba(39, 68, 86, 0.1);
   font-size: clamp(10px, 0.9vw, 24px);
@@ -638,26 +638,45 @@ body.is-projects .project-categories {
   margin-top: 1.25em;
 }
 
-.about-tools {
+.about-resources {
   position: fixed;
   z-index: 3;
-  top: min(62.3vh, 40vw);
-  left: 7.1vw;
+  top: 53.2vh;
+  left: 3.9vw;
+  display: grid;
+  grid-template-columns: 9.35vw minmax(0, 1fr);
+  row-gap: 4.2vh;
+  width: 19.7vw;
   margin: 0;
   padding: 0;
   color: #494846;
   font-family: Inter, Arial, sans-serif;
-  font-size: clamp(11px, 1.09vw, 32px);
-  font-weight: 400;
+  font-size: clamp(8px, 0.75vw, 25px);
+  font-weight: 600;
   line-height: 1.3;
-  list-style: none;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition: opacity 350ms ease;
 }
 
-body.is-about .about-tools {
+.about-resources dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.about-resources dd {
+  min-width: 0;
+  margin: 0;
+}
+
+.about-resources ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.is-about .about-resources {
   opacity: 1;
   visibility: visible;
 }
@@ -779,12 +798,18 @@ body.is-about .about-tools {
     line-height: 1.55;
   }
 
-  .about-tools {
+  .about-resources {
     position: static;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
     margin-top: 32px;
-    font-size: clamp(14px, 3.5vw, 17px);
+    font-size: clamp(7px, 1.6vw, 10px);
     line-height: 1.5;
-    white-space: nowrap;
+  }
+
+  .about-resources dt:not(:first-child) {
+    margin-top: 8px;
   }
 
   .project-categories {
@@ -1147,7 +1172,7 @@ body.is-contacts .binding {
   display: grid;
   grid-template-columns: minmax(max-content, 8.73vw) minmax(0, 1fr);
   row-gap: 2.5em;
-  margin: 3vh 0 0 16.4vw;
+  margin: 6vh 0 0 16.4vw;
   font-size: clamp(10px, 1.025vw, 32px);
   line-height: 1.4;
 }
@@ -1213,7 +1238,7 @@ body.is-contacts .binding {
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: clamp(12px, 3.4vw, 24px);
     row-gap: 2em;
-    margin: 28px 0 0;
+    margin: 44px 0 0;
     font-size: clamp(13px, 3.4vw, 17px);
     line-height: 1.45;
   }
@@ -1233,3 +1258,4 @@ body.is-contacts .binding {
   }
 
 }
+
