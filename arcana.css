@@ -18,7 +18,7 @@
 
 .arcana-records {
   top: 14.7vh;
-  left: calc(41.4vw - var(--detail-content-left));
+  left: calc(49.4vw - var(--detail-content-left));
   display: grid;
   gap: 0.8vh;
   width: 14.6vw;
@@ -35,8 +35,8 @@
 
 .arcana-primary {
   top: 14.72vh;
-  left: calc(56.98vw - var(--detail-content-left));
-  width: 35.78vw;
+  left: calc(64.98vw - var(--detail-content-left));
+  width: 29.78vw;
 }
 
 .arcana-primary-frame {
@@ -69,44 +69,70 @@
   top: max(60.55vh, calc(15.5vh + 14.18vw + 36px));
   left: calc(33.8vw - var(--detail-content-left));
   width: 22.55vw;
+  transform: translateX(-3vw);
 }
 
 .arcana-guards figcaption {
   width: 97.2%;
-  margin-top: 1.6vh;
+  margin-top: 0.5vh;
+  transform: translateX(0.5vw);
 }
 
 .arcana-copy {
-  top: max(69.44vh, calc(14.72vh + 21.67vw + 90px));
-  left: calc(64.27vw - var(--detail-content-left));
-  width: 28.6vw;
+  top: 73vh;
+  left: calc(70vw - var(--detail-content-left));
+  width: 26.8vw;
 }
 
-.arcana-copy p {
-  margin: 1.8vh 0 0 5.2vw;
+.arcana-copy p,
+.detail-summary p {
+  margin: 2.1vh 0 0 5.5vw;
   color: #373735;
-  font-size: 1.08em;
+  font-size: 0.87em;
   line-height: 1.32;
 }
 
+.arcana-copy p {
+  width: calc(100% - 7.5vw);
+}
+
+.arcana-copy p {
+  font-size: 0.78em;
+}
+
+.arcana-research-copy {
+  font-size: 0.85em;
+}
+
+.arcana-publication-copy {
+  font-size: 0.9em;
+  transform: translateY(-7vh);
+}
+
+.arcana-records,
+.arcana-primary,
+.arcana-copy {
+  transform: translateX(-3vw);
+}
+
 .arcana-investigation > .detail-screen-content {
-  --arcana-tate-top: max(45.65vh, calc(27.96vh + 7.4em + 24px));
+  --arcana-tate-top: max(43.65vh, calc(27.96vh + 7.4em + 24px));
 }
 
 .arcana-research-copy {
   top: 27.96vh;
-  left: calc(45.05vw - var(--detail-content-left));
-  width: 23.44vw;
+  left: calc(61.05vw - var(--detail-content-left));
+  width: 20.44vw;
   color: #373735;
-  font-size: 1.04em;
   line-height: 1.32;
   text-align: right;
 }
 
 .arcana-reference--tate {
   top: var(--arcana-tate-top);
-  left: calc(44.8vw - var(--detail-content-left));
-  width: 14vw;
+  left: calc(42.8vw - var(--detail-content-left));
+  width: 15.5vw;
+  transform: translateY(-1.5vh);
 }
 
 /* El archivo incluye margen transparente superior y derecho alrededor de la fotografía. */
@@ -114,6 +140,7 @@
   position: relative;
   aspect-ratio: 266 / 198;
   overflow: hidden;
+  transform: translateY(-5.5vh);
 }
 
 .arcana-tate-frame img {
@@ -129,47 +156,58 @@
 .arcana-reference--tate figcaption {
   position: absolute;
   right: calc(100% + 0.6vw);
-  top: 11.9vh;
-  width: 9.85vw;
+  top: 13.4vh;
+  width: 10.6vw;
   text-align: right;
+  transform: none;
 }
 
 .arcana-reference--smithsonian {
-  top: max(65.74vh, calc(var(--arcana-tate-top) + 10.42vw + 16px));
-  left: calc(34.1vw - var(--detail-content-left));
-  width: 24.74vw;
+  top: max(63.74vh, calc(var(--arcana-tate-top) + 10.42vw + 16px));
+  left: calc(32.1vw - var(--detail-content-left));
+  width: 26.5vw;
+  transform: translateY(-1.5vh);
 }
 
 .arcana-reference-frame {
   aspect-ratio: 475 / 198;
+  transform: translateY(-4vh);
 }
 
 .arcana-reference--smithsonian figcaption {
   margin-top: 1.4vh;
+  transform: translateY(-4vh);
 }
 
 .arcana-publication {
   top: 12.5vh;
-  left: calc(68.75vw - var(--detail-content-left));
+  left: calc(66.75vw - var(--detail-content-left));
   width: 26.15vw;
+}
+
+.arcana-publication > img {
+  width: 90%;
+  margin-left: 55%;
 }
 
 .arcana-publication figcaption {
   position: absolute;
   text-align: right;
-  top: 49.26vh;
-  left: 15vw;
+  top: 56.26vh;
+  left: 26vw;
   width: 8.7vw;
+  font-size: 0.87em;
+
 }
 
 .arcana-publication-copy {
-  top: max(76.57vh, calc(12.5vh + 34.87vw + 24px));
-  left: calc(68.49vw - var(--detail-content-left));
+  top: max(70.57vh, calc(12.5vh + 34.87vw + 24px));
+  left: calc(78.49vw - var(--detail-content-left));
   width: 23.18vw;
   color: #373735;
-  font-size: 1.04em;
   line-height: 1.32;
   text-align: right;
+
 }
 
 /* Las clases y el JavaScript de la galería pertenecen al componente existente. */
@@ -244,6 +282,16 @@
   .arcana-publication { grid-area: publication; }
   .arcana-publication-copy { grid-area: publication-copy; }
 
+  .arcana-records,
+  .arcana-primary,
+  .arcana-copy {
+    transform: translateX(-2vw);
+  }
+
+  .arcana-guards {
+    transform: translateX(-2vw);
+  }
+
   .arcana-primary-frame,
   .arcana-reference-frame {
     aspect-ratio: auto;
@@ -276,18 +324,31 @@
   }
 
   .arcana-copy p,
+  .detail-summary p,
   .arcana-research-copy,
   .arcana-publication-copy {
-    font-size: 1em;
     line-height: 1.4;
     text-align: left;
   }
 
+  .arcana-copy p,
+  .detail-summary p,
+  .arcana-research-copy {
+    font-size: 1em;
+  }
+
+  .arcana-publication-copy {
+    font-size: 1.1em;
+  }
+
   .arcana-copy p {
+    width: 100%;
     margin: 14px 0 0;
   }
 
   .arcana-publication > img {
+    width: 100%;
+    margin-left: 0;
     max-height: 22dvh;
     object-position: right center;
   }
@@ -315,6 +376,16 @@
 }
 
 @media (max-width: 700px) {
+  .arcana-records,
+  .arcana-primary,
+  .arcana-copy {
+    transform: translateX(-1vw);
+  }
+
+  .arcana-guards {
+    transform: translateX(-1vw);
+  }
+
   .arcana-page .detail-resources {
     top: max(300px, 48svh);
     row-gap: 4px;

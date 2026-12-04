@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#e9e7e4">
     <title>Fransisca Huenullán — Portafolio</title>
-    <link rel="stylesheet" href="style.css?v=36">
-    <script src="script.js?v=23" defer></script>
+    <link rel="stylesheet" href="style.css?v=58">
+    <script src="script.js?v=27" defer></script>
   </head>
   <body>
     <div class="paper" aria-hidden="true"></div>
@@ -49,7 +49,7 @@
           >
         </section>
         <section class="page projects-page" id="proyectos" aria-label="Proyectos">
-          <article class="project-card project-card--branding" id="31-minutos" data-category="branding" hidden>
+          <article class="project-card project-card--branding" id="31-minutos" data-category="branding" data-project-index="0" hidden>
             <img
               class="project-image project-image--branding"
               src="assets_images/Conejo rojo con vinilo sobre fondo transparente.png"
@@ -65,7 +65,8 @@
               <a class="project-link" href="31-minutos.html">VER PROYECTO <span aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="project-card" id="card-frame" data-category="uxui">
+          <article class="project-card project-card--empty" id="branding-empty" data-category="branding" data-project-index="1" aria-label="Espacio reservado para el próximo proyecto de Branding" hidden></article>
+          <article class="project-card" id="card-frame" data-category="uxui" data-project-index="0">
             <img
               class="project-image"
               src="assets_images/Collage recortado con póster rojo y computadora retro.png"
@@ -81,7 +82,7 @@
               <a class="project-link" href="card-frame.html">VER PROYECTO <span aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="project-card project-card--editorial" id="arcana" data-category="editorial" hidden>
+          <article class="project-card project-card--editorial" id="arcana" data-category="editorial" data-project-index="0" hidden>
             <img
               class="project-image project-image--editorial"
               src="assets_images/Libro ARCANA sobresaliendo del marco.png"
@@ -99,6 +100,14 @@
               <a class="project-link" href="arcana.html" style="cursor: pointer">VER PROYECTO <span aria-hidden="true">→</span></a>
             </div>
           </article>
+          <nav class="project-carousel-controls" aria-label="Cambiar proyecto dentro de la categoría seleccionada">
+            <button class="project-carousel-button project-carousel-button--previous" type="button" data-project-direction="-1" aria-label="Proyecto anterior">
+              <img src="assets_images/simbolo-interactivo.png" alt="" aria-hidden="true">
+            </button>
+            <button class="project-carousel-button project-carousel-button--next" type="button" data-project-direction="1" aria-label="Proyecto siguiente">
+              <img src="assets_images/simbolo-interactivo.png" alt="" aria-hidden="true">
+            </button>
+          </nav>
         </section>
         <section class="page about-page" id="sobre-mi" aria-label="Sobre mí">
           <p class="about-quote">“La curiosidad abre caminos.<br>La intención les da sentido.”</p>

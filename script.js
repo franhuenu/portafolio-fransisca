@@ -7,6 +7,7 @@
   const phrase = document.querySelector(".home-phrase");
   const projectCategories = Array.from(document.querySelectorAll("[data-project-category]"));
   const projectCards = Array.from(document.querySelectorAll(".project-card[data-category]"));
+  const projectCarouselButtons = Array.from(document.querySelectorAll("[data-project-direction]"));
   const projectMenu = document.querySelector(".navigation-projects");
   const projectMenuTrigger = document.querySelector(".navigation-projects-trigger");
   const projectSubmenu = document.querySelector(".project-submenu");
@@ -19,6 +20,8 @@
     : "uxui";
   let previewCategory = null;
   let displayedCategory = selectedCategory;
+  const projectIndexByCategory = new Map(projectCategories.map((button) => [button.dataset.projectCategory, 0]));
+  let displayedProjectIndex = 0;
   let categoryTransitionTimer;
   let wheelLocked = false;
   let settleTimer;
@@ -30,6 +33,8 @@
   let resizeTimer;
   let navigationTarget = null;
   let projectMenuOpenedByHover = false;
+
+  const projectsForCategory = (category) => projectCards.filter((card) => card.dataset.category === category);
 
   const setProjectMenuOpen = (isOpen) => {
     projectSubmenu.hidden = !isOpen;
@@ -65,6 +70,8 @@
 
   const updateProjectCategory = () => {
     const activeCategory = previewCategory || selectedCategory;
+    const activeProjectIndex = projectIndexByCategory.get(activeCategory) || 0;
+    const activeCategoryProjects = projectsForCategory(activeCategory);
     projectCategories.forEach((button) => {
       button.classList.toggle("is-current", button.dataset.projectCategory === activeCategory);
       button.setAttribute("aria-pressed", String(button.dataset.projectCategory === selectedCategory));
@@ -75,8 +82,16 @@
       if (isSelected) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
+    projectCarouselButtons.forEach((button) => {
+      const direction = Number(button.dataset.projectDirection);
+      const isAtBoundary = direction < 0
+        ? activeProjectIndex <= 0
+        : activeProjectIndex >= activeCategoryProjects.length - 1;
+      button.hidden = isAtBoundary;
+      button.disabled = isAtBoundary;
+    });
     window.clearTimeout(categoryTransitionTimer);
-    if (activeCategory === displayedCategory) {
+    if (activeCategory === displayedCategory && activeProjectIndex === displayedProjectIndex) {
       projectCards.forEach((card) => card.classList.remove("is-fading"));
       return;
     }
@@ -84,13 +99,15 @@
     projectCards.forEach((card) => card.classList.add("is-fading"));
     categoryTransitionTimer = window.setTimeout(() => {
       displayedCategory = activeCategory;
+      displayedProjectIndex = activeProjectIndex;
       projectCards.forEach((card) => {
-        card.hidden = card.dataset.category !== activeCategory;
+        card.hidden = card.dataset.category !== activeCategory
+          || Number(card.dataset.projectIndex || 0) !== activeProjectIndex;
       });
       window.requestAnimationFrame(() => {
         projectCards.forEach((card) => card.classList.remove("is-fading"));
       });
-    }, 180);
+    }, 300);
   };
 
   const showPage = (index) => {
@@ -179,6 +196,7 @@
       event.preventDefault();
       selectedCategory = link.dataset.projectMenuCategory;
       previewCategory = null;
+      projectIndexByCategory.set(selectedCategory, 0);
       updateProjectCategory();
       showPage(1);
       setProjectMenuOpen(false);
@@ -249,6 +267,7 @@
     button.addEventListener("click", () => {
       selectedCategory = button.dataset.projectCategory;
       previewCategory = null;
+      projectIndexByCategory.set(selectedCategory, 0);
       updateProjectCategory();
     });
 
@@ -259,6 +278,24 @@
       const direction = event.key === "ArrowDown" || event.key === "ArrowRight" ? 1 : -1;
       const nextIndex = (index + direction + projectCategories.length) % projectCategories.length;
       projectCategories[nextIndex].focus();
+    });
+  });
+
+  projectCarouselButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = previewCategory || selectedCategory;
+      const categoryProjects = projectsForCategory(category);
+      if (categoryProjects.length < 2) return;
+      const currentIndex = projectIndexByCategory.get(category) || 0;
+      const direction = Number(button.dataset.projectDirection);
+      const nextIndex = currentIndex + direction;
+      if (nextIndex < 0 || nextIndex >= categoryProjects.length) return;
+      projectIndexByCategory.set(category, nextIndex);
+      previewCategory = null;
+      updateProjectCategory();
+    });
+    button.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") event.stopPropagation();
     });
   });
 
@@ -354,7 +391,8 @@
 
   const initialPage = Array.from(sections).findIndex((section) => `#${section.id}` === location.hash);
   projectCards.forEach((card) => {
-    card.hidden = card.dataset.category !== selectedCategory;
+    card.hidden = card.dataset.category !== selectedCategory
+      || Number(card.dataset.projectIndex || 0) !== 0;
   });
   updateProjectCategory();
   showPage(initialPage > -1 ? initialPage : 0);

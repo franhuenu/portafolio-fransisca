@@ -405,6 +405,101 @@ body.is-projects .project-categories {
   display: flex;
 }
 
+.project-carousel-controls {
+  position: fixed;
+  z-index: 4;
+  top: 50vh;
+  left: 31.5vw;
+  right: -64vw;
+  display: none;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+body.is-projects .project-carousel-controls {
+  display: grid;
+}
+
+.project-carousel-button {
+  position: relative;
+  display: grid;
+  width: clamp(30px, 3.2vw, 64px);
+  height: clamp(30px, 3.2vw, 64px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  color: var(--ink);
+  transition:
+    color 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-carousel-button--previous {
+  justify-self: start;
+}
+
+.project-carousel-button--next {
+  justify-self: end;
+}
+
+.project-carousel-button[hidden] {
+  display: none;
+}
+
+.project-carousel-button img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.project-carousel-button::before {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  content: "";
+  -webkit-mask: url("assets_images/simbolo-interactivo.png") center / contain no-repeat;
+  mask: url("assets_images/simbolo-interactivo.png") center / contain no-repeat;
+}
+
+.project-carousel-button--next::before {
+  transform: rotate(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-carousel-button:not(:disabled):hover {
+    color: #d9824b;
+    transform: scale(1.1);
+  }
+}
+
+.project-carousel-button:not(:disabled):active {
+  color: #d9824b;
+  opacity: 0.68;
+  transform: scale(1.1);
+}
+
+.project-carousel-button:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-carousel-button {
+    transition: none;
+  }
+}
+
+.project-carousel-button:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 5px;
+}
+
 .project-categories button {
   padding: 0;
   border: 0;
@@ -437,11 +532,14 @@ body.is-projects .project-categories {
   width: var(--project-art-width);
   margin: 0;
   opacity: 1;
-  transition: opacity 350ms ease;
+  transition:
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-card.is-fading {
   opacity: 0;
+  transform: translateX(-12px);
 }
 
 .project-card[hidden] {
@@ -739,10 +837,6 @@ body.is-about .about-resources {
     height: 100dvh;
   }
 
-  .project-submenu {
-    font-size: clamp(10px, 2.4vw, 13px);
-  }
-
   .page {
     padding: max(100px, 16svh) 14px 64px;
     overflow-x: hidden;
@@ -821,6 +915,17 @@ body.is-about .about-resources {
     left: 1.5vw;
     width: 18vw;
     gap: 20px;
+  }
+
+  .project-carousel-controls {
+    top: 55svh;
+    left: 21vw;
+    right: -6vw;
+  }
+
+  .project-carousel-button {
+    width: clamp(26px, 8vw, 38px);
+    height: clamp(26px, 8vw, 38px);
   }
 
   .project-categories button {
@@ -933,8 +1038,8 @@ body.is-about .about-resources {
 .project-image--branding {
   position: absolute;
   top: 7.7vh;
-  left: 2vw;
-  width: 29.6vw;
+  left: 6vw;
+  width: 27.5vw;
   height: auto;
   max-width: none;
 
@@ -1176,7 +1281,7 @@ body.is-contacts .binding {
   display: grid;
   grid-template-columns: minmax(max-content, 8.73vw) minmax(0, 1fr);
   row-gap: 2.5em;
-  margin: 6vh 0 0 16.4vw;
+  margin: 3vh 0 0 16.4vw;
   font-size: clamp(10px, 1.025vw, 32px);
   line-height: 1.4;
 }
@@ -1242,7 +1347,7 @@ body.is-contacts .binding {
     grid-template-columns: max-content minmax(0, 1fr);
     column-gap: clamp(12px, 3.4vw, 24px);
     row-gap: 2em;
-    margin: 44px 0 0;
+    margin: 28px 0 0;
     font-size: clamp(13px, 3.4vw, 17px);
     line-height: 1.45;
   }
