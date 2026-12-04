@@ -235,6 +235,7 @@
   top: max(60vh, calc(12.6vh + 25.45vw + 48px));
   left: calc(30vw - var(--detail-content-left));
   width: 18vw;
+  aspect-ratio: 1535 / 1024;
   transform: none;
    position: absolute;
   height: auto;

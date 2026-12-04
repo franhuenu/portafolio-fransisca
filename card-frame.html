@@ -6,11 +6,11 @@
     <meta name="theme-color" content="#e9e7e4">
     <meta name="description" content="CARD FRAME, proyecto UX/UI de Fransisca Huenullán: desde el fanzine Data Emocional hasta una experiencia digital de naipes personalizables.">
     <title>CARD FRAME — Fransisca Huenullán</title>
-    <link rel="stylesheet" href="style.css?v=34">
-    <link rel="stylesheet" href="project-detail.css?v=10">
+    <link rel="stylesheet" href="style.css?v=36">
+    <link rel="stylesheet" href="project-detail.css?v=20">
     <link rel="stylesheet" href="card-frame.css?v=3">
-    <script src="project-detail.js?v=2" defer></script>
-    <script src="project-scroll.js?v=6" defer></script>
+    <script src="project-detail.js?v=14" defer></script>
+    <script src="project-scroll.js?v=9" defer></script>
     <script src="project-fit.js?v=4" defer></script>
   </head>
   <body class="project-detail-page card-frame-page is-projects">
@@ -53,8 +53,10 @@
       </aside>
 
       <nav class="project-end-navigation" aria-label="Navegación entre proyectos" hidden inert>
-        <a class="project-end-link project-end-link--next" href="arcana.html" aria-label="Ver siguiente proyecto: Arcana">VER SIGUIENTE PROYECTO <span aria-hidden="true">→</span></a>
-        <a class="project-end-link project-end-link--home" href="index.html#inicio"><span aria-hidden="true">←</span> VOLVER AL INICIO</a>
+        <a class="project-end-link project-end-link--next" href="index.html?categoria=uxui#proyectos">VER SIGUIENTE PROYECTO <span aria-hidden="true">&#8594;</span></a>
+        <a class="project-end-link" href="index.html?categoria=editorial#proyectos">EXPLORAR PROYECTOS EDITORIALES <span aria-hidden="true">&#8594;</span></a>
+        <a class="project-end-link" href="index.html?categoria=branding#proyectos">EXPLORAR PROYECTOS BRANDING <span aria-hidden="true">&#8594;</span></a>
+        <a class="project-end-link project-end-link--home" href="index.html#inicio"><span aria-hidden="true">&#8592;</span> VOLVER AL INICIO</a>
       </nav>
 
       <div class="detail-window" tabindex="0" aria-label="Pantallas de CARD FRAME. Usa las flechas para desplazarte horizontalmente">
@@ -125,7 +127,7 @@
               </div>
 
               <img class="card-frame-primary-mockup" src="assets_images/Collage recortado con póster rojo y computadora retro.png" alt="Persona interactuando con CARD FRAME en un computador retro, con las piernas sobresaliendo de la fotografía" width="1503" height="1046" data-project-fit>
-              <img class="card-frame-secondary-mockup" src="assets_images/Escena retro de cartas y emociones.png" alt="Computador retro mostrando la pantalla principal de CARD FRAME junto al fanzine y los naipes" width="1535" height="1024" data-project-fit>
+              <div class="card-frame-secondary-mockup" aria-hidden="true" data-project-fit></div>
             </div>
           </section>
           <section class="detail-screen contact-section project-contact-screen" id="contactos" aria-label="Contactos" aria-hidden="true" inert>

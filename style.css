@@ -739,6 +739,10 @@ body.is-about .about-resources {
     height: 100dvh;
   }
 
+  .project-submenu {
+    font-size: clamp(10px, 2.4vw, 13px);
+  }
+
   .page {
     padding: max(100px, 16svh) 14px 64px;
     overflow-x: hidden;

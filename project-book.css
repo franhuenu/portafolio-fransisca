@@ -35,6 +35,23 @@
   height: auto;
 }
 
+.book-postcards img {
+  transform-origin: center;
+  transition: transform 320ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .book-postcards img:hover {
+    transform: rotate(-3deg) scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-postcards img {
+    transition: none;
+  }
+}
+
 .book-scene figcaption,
 .book-postcards figcaption {
   margin-top: 1.4vh;

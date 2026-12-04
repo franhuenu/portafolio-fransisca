@@ -75,7 +75,6 @@
       if (isSelected) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
     });
-
     window.clearTimeout(categoryTransitionTimer);
     if (activeCategory === displayedCategory) {
       projectCards.forEach((card) => card.classList.remove("is-fading"));

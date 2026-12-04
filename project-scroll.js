@@ -102,6 +102,7 @@
     // En móvil se conserva el gesto horizontal nativo; las pantallas no desplazan en vertical.
     if (event.defaultPrevented || event.ctrlKey || mobile.matches) return;
     const target = event.target instanceof Element ? event.target : document.body;
+    if (target.closest(".project-media-lightbox")) return;
     if (target.closest(".navigation, button, input, textarea, select, video[controls], [contenteditable='true'], [role='slider'], [data-scroll-native]")) return;
 
     const isVertical = Math.abs(event.deltaY) > Math.abs(event.deltaX);
@@ -119,6 +120,7 @@
   window.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
     const target = event.target instanceof Element ? event.target : document.body;
+    if (target.closest(".project-media-lightbox")) return;
     if (target.closest(".navigation, a, button, input, textarea, select, summary, video[controls], [contenteditable='true'], [role='slider']")) return;
     if (mobile.matches && ["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return;
     if (["ArrowDown", "ArrowUp"].includes(event.key)) {
