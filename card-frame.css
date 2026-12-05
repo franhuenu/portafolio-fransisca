@@ -166,13 +166,17 @@
 }
 
 /* TEXTO DE DESARROLLO DIGITAL */
+.card-frame-digital-copy,
+.card-frame-applications-copy {
+  color: #373735;
+  font-size: 0.85em;
+  line-height: 1.3;
+}
+
 .card-frame-digital-copy {
   top: max(73.9vh, calc(13.89vh + 22.63vw + 48px));
   left: calc(65.9vw - var(--detail-content-left));
   width: 25.4vw;
-  color: #373735;
-  font-size: 0.85em;
-  line-height: 1.3;
   text-align: right;
   transform: translate(3.3vw, 7vh);
 }
@@ -228,6 +232,28 @@
   left: calc(39.1vw - var(--detail-content-left));
   width: 53.4vw;
   transform: translateX(12vw);
+}
+
+.card-frame-primary-mockup > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.card-frame-primary-mockup figcaption {
+  margin-top: 1vh;
+  transform: translate(562px,-155px);
+
+}
+
+.card-frame-applications-copy {
+  width: 25.4vw;
+  margin: 1.2vh 0 0;
+  text-align: right;
+  font-size: 1em;
+  position: relative;
+top: -61px;
+left: 375px;
 }
 
 /* SEGUNDO MOCKUP: posición independiente */
@@ -314,9 +340,16 @@
     width: min(100%, 300px);
   }
 
-  .card-frame-digital-copy {
+  .card-frame-digital-copy,
+  .card-frame-applications-copy {
     font-size: 1em;
     line-height: 1.4;
+  }
+
+  .card-frame-applications-copy {
+    width: 100%;
+    margin-top: 8px;
+    text-align: left;
   }
 
   .card-frame-applications > .detail-screen-content {
