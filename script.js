@@ -6,6 +6,7 @@
   const nameTrigger = document.querySelector(".name-trigger");
   const phrase = document.querySelector(".home-phrase");
   const projectCategories = Array.from(document.querySelectorAll("[data-project-category]"));
+  const brandingProjectDots = document.querySelector(".branding-project-dots");
   const projectCards = Array.from(document.querySelectorAll(".project-card[data-category]"));
   const projectCarouselButtons = Array.from(document.querySelectorAll("[data-project-direction]"));
   const projectMenu = document.querySelector(".navigation-projects");
@@ -76,6 +77,11 @@
       button.classList.toggle("is-current", button.dataset.projectCategory === activeCategory);
       button.setAttribute("aria-pressed", String(button.dataset.projectCategory === selectedCategory));
     });
+    brandingProjectDots.hidden = activePage !== 1 || activeCategory !== "branding";
+    brandingProjectDots.setAttribute("aria-label", `Proyecto ${activeProjectIndex + 1} de ${projectsForCategory("branding").length}`);
+    brandingProjectDots.querySelectorAll("span").forEach((dot, index) => {
+      dot.classList.toggle("is-current", index === activeProjectIndex);
+    });
     projectMenuLinks.forEach((link) => {
       const isSelected = link.dataset.projectMenuCategory === selectedCategory;
       link.classList.toggle("is-current", isSelected);
@@ -124,6 +130,7 @@
     document.body.classList.toggle("is-about", activePage === 2);
     document.body.classList.toggle("is-projects", activePage === 1);
     document.body.classList.toggle("is-contacts", activePage === 3);
+    updateProjectCategory();
     updateHomeInteraction();
     contentWindow.scrollTo({
       left: activePage * contentWindow.clientWidth,

@@ -33,6 +33,11 @@
   pointer-events: auto;
 }
 
+.project-detail-page.is-role-panel-screen .detail-sidebar > .detail-team,
+.project-detail-page.is-role-panel-screen .detail-sidebar > .detail-resources {
+  display: none;
+}
+
 .detail-window {
   position: absolute;
   inset: 0 0 0 var(--detail-content-left);

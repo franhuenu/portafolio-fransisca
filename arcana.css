@@ -4,6 +4,65 @@
   row-gap: 4vh;
 }
 
+.arcana-page .detail-team[hidden],
+.arcana-page .detail-resources[hidden] {
+  display: none;
+}
+
+.arcana-role-panel {
+  position: fixed;
+  top: 41vh;
+  left: 3.9vw;
+  width: 19.7vw;
+  color: #274456;
+  font-size: inherit;
+  line-height: inherit;
+  pointer-events: auto;
+}
+
+.arcana-role-panel[hidden] {
+  display: none;
+}
+
+.arcana-role-panel h2 {
+  margin: 0 0 5vh;
+  color: #555;
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.arcana-role-first {
+  transform: translateY(-16vh);
+}
+
+.arcana-role-list {
+  display: grid;
+  grid-template-columns: 9.35vw minmax(0, 1fr);
+  row-gap: 3.4vh;
+  margin: 0;
+}
+
+.arcana-role-list--remaining {
+  margin-top: 3.4vh;
+}
+
+.arcana-role-list dt {
+  color: #555;
+  font-weight: 500;
+}
+
+.arcana-role-list dt.arcana-role-person {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.arcana-role-list dd {
+  min-width: 0;
+  margin: 0;
+  color: #646360;
+  font-weight: 600;
+}
+
 .arcana-records,
 .arcana-primary,
 .arcana-guards,
@@ -376,6 +435,26 @@
 }
 
 @media (max-width: 700px) {
+  .arcana-role-panel {
+    top: max(190px, 32svh);
+    left: 2vw;
+    width: 36vw;
+  }
+
+  .arcana-role-panel h2 {
+    margin-bottom: 4svh;
+  }
+
+  .arcana-role-list {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 5px;
+    row-gap: 2.4svh;
+  }
+
+  .arcana-role-list dd {
+    margin-bottom: 0;
+  }
+
   .arcana-records,
   .arcana-primary,
   .arcana-copy {

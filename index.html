@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#e9e7e4">
     <title>Fransisca Huenullán — Portafolio</title>
-    <link rel="stylesheet" href="style.css?v=58">
-    <script src="script.js?v=27" defer></script>
+    <link rel="stylesheet" href="style.css?v=63">
+    <script src="script.js?v=28" defer></script>
   </head>
   <body>
     <div class="paper" aria-hidden="true"></div>
@@ -65,7 +65,15 @@
               <a class="project-link" href="31-minutos.html">VER PROYECTO <span aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="project-card project-card--empty" id="branding-empty" data-category="branding" data-project-index="1" aria-label="Espacio reservado para el próximo proyecto de Branding" hidden></article>
+          <article class="project-card project-card--branding" id="labra" data-category="branding" data-project-index="1" hidden>
+            <img class="project-image project-image--branding project-image--labra" src="assets_images/labra.png" alt="Identidad visual de Labra, proyecto sobre los oficios de Huechuraba">
+            <div class="project-info project-info--branding">
+              <div class="project-heading"><span>Proyecto</span><h2>Labra</h2></div>
+              <p class="project-meta">Branding · Identidad Visual · 2026</p>
+              <p class="project-description">Labra es una identidad territorial que visibiliza los oficios de Huechuraba mediante un sistema gráfico flexible, valorando la singularidad de cada creación artesanal.</p>
+              <a class="project-link" href="labra.html">VER PROYECTO <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
           <article class="project-card" id="card-frame" data-category="uxui" data-project-index="0">
             <img
               class="project-image"
@@ -160,6 +168,10 @@
       <button type="button" data-project-category="editorial" aria-pressed="false">EDITORIAL</button>
       <button type="button" data-project-category="branding" aria-pressed="false">BRANDING</button>
     </nav>
+
+    <div class="branding-project-dots" role="img" aria-label="Proyecto 1 de 2">
+      <span></span><span></span>
+    </div>
 
     <p class="edition">MDM — 2026</p>
   </body>

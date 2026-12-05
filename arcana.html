@@ -9,9 +9,10 @@
     <link rel="stylesheet" href="style.css?v=46">
     <link rel="stylesheet" href="project-detail.css?v=20">
     <link rel="stylesheet" href="project-book.css?v=3">
-    <link rel="stylesheet" href="arcana.css?v=43">
+    <link rel="stylesheet" href="arcana.css?v=55">
     <script src="project-detail.js?v=15" defer></script>
     <script src="project-scroll.js?v=9" defer></script>
+    <script src="arcana-sidebar.js?v=2" defer></script>
     <script src="project-fit.js?v=4" defer></script>
     <script src="project-gallery.js?v=1" defer></script>
   </head>
@@ -45,15 +46,30 @@
           <dd>Fransisca Huenullán<br>Sofía Garrido</dd>
         </dl>
         <dl class="detail-resources">
-          <dt>Herramientas</dt>
-          <dd>Adobe Illustrator<br>Adobe Photoshop<br>Adobe InDesign</dd>
-          <dt>Institución</dt>
-          <dd>UNIACC, proyecto universitario</dd>
+          <dt data-arcana-role-label>Herramientas</dt>
+          <dd data-arcana-role-content>Adobe Illustrator<br>Adobe Photoshop<br>Adobe InDesign</dd>
+          <dt data-arcana-hide-on-investigation>Institución</dt>
+          <dd data-arcana-hide-on-investigation>UNIACC, proyecto universitario</dd>
           <dt>Colaboración</dt>
           <dd>CEDOC, MNBA</dd>
-          <dt>Año</dt>
-          <dd>2026</dd>
+          <dt data-arcana-hide-on-investigation>Año</dt>
+          <dd data-arcana-hide-on-investigation>2026</dd>
         </dl>
+        <section class="arcana-role-panel" data-arcana-role-panel aria-label="Distribución de tareas del equipo" hidden>
+          <div class="arcana-role-first">
+            <h2>Roles del equipo</h2>
+            <dl class="arcana-role-list">
+            <dt class="arcana-role-person">Fransisca Huenullán</dt>
+            <dd>Estudio de guardas.<br>Análisis de materialidad.<br>Diseño editorial.<br>Presupuesto y viabilidad.</dd>
+            </dl>
+          </div>
+          <dl class="arcana-role-list arcana-role-list--remaining">
+            <dt>Sofía Garrido</dt>
+            <dd>Sistema cromático.<br>Prototipado.<br>Vectorización de plantillas.<br>Desarrollo de mockups.</dd>
+            <dt>Roles compartidos</dt>
+            <dd>Investigación en terreno.<br>Análisis de referentes.<br>Análisis de problemáticas.<br>Desarrollo conceptual.<br>Propuesta final</dd>
+          </dl>
+        </section>
       </aside>
 
       <nav class="project-end-navigation" aria-label="Navegación entre proyectos" hidden inert>

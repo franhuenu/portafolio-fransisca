@@ -520,6 +520,37 @@ body.is-projects .project-carousel-controls {
   font-weight: 900;
 }
 
+.branding-project-dots {
+  position: fixed;
+  z-index: 4;
+  bottom: 7vh;
+  left: 60%;
+  display: none;
+  align-items: center;
+  gap: 7px;
+  transform: translateX(-50%);
+}
+
+body.is-projects .branding-project-dots:not([hidden]) {
+  display: flex;
+}
+
+.branding-project-dots[hidden] {
+  display: none;
+}
+
+.branding-project-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #999;
+  transition: background-color 250ms ease;
+}
+
+.branding-project-dots span.is-current {
+  background: #274456;
+}
+
 .project-categories button:focus-visible {
   outline: 1px solid var(--ink);
   outline-offset: 5px;
@@ -1053,6 +1084,12 @@ body.is-about .about-resources {
   transition: transform 400ms ease;
 }
 
+.project-image--labra {
+  top: 20vh;
+  left: 8vw;
+  transform: scale(1.1);
+}
+
 /* AL PASAR EL MOUSE */
 @media (hover: hover) and (pointer: fine) {
   .project-image--branding:hover {
@@ -1100,6 +1137,10 @@ body.is-about .about-resources {
     top: 15vh;
   }
 
+  .project-image--labra {
+    top: 24vh;
+  }
+
   .project-info--branding {
     top: 55vh;
     left: 33vw;
@@ -1122,6 +1163,10 @@ body.is-about .about-resources {
     max-width: 94%;
     max-height: 43svh;
     margin-inline: auto;
+  }
+
+  .project-image--labra {
+    margin-top: 18px;
   }
 
   .project-info--branding {
