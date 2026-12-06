@@ -261,7 +261,7 @@
     if (enlargedMedia instanceof HTMLVideoElement) enlargedMedia.play().catch(() => {});
   };
 
-  document.querySelectorAll(".detail-window .book-gallery-main img, .detail-window video").forEach((media) => {
+  document.querySelectorAll(".detail-window .book-gallery-main img, .detail-window .the-road-flowchart img, .detail-window video").forEach((media) => {
     media.classList.add("project-detail-image");
     media.tabIndex = 0;
     media.title = `${media.getAttribute("aria-label") || media.alt || "Imagen del proyecto"}. Haz clic para ampliar.`;

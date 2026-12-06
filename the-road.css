@@ -53,7 +53,7 @@
 
 .the-road-event-photo--main {
   top: 13.5vh;
-  left: calc(47vw - var(--detail-content-left));
+  left: calc(43vw - var(--detail-content-left));
   width: 22vw;
 }
 
@@ -63,7 +63,7 @@
 
 .the-road-event-poster {
   top: 13.5vh;
-  left: calc(82vw - var(--detail-content-left));
+  left: calc(78vw - var(--detail-content-left));
   width: 15vw;
 }
 
@@ -81,7 +81,7 @@
 
 .the-road-event-photo--detail {
   top: 37vh;
-  left: calc(58vw - var(--detail-content-left));
+  left: calc(54vw - var(--detail-content-left));
   width: 10.3vw;
 }
 
