@@ -30,19 +30,19 @@
 }
 
 .labra-social-card--one {
-  top: 2vh;
+  top: 12vh;
   left: 17vw;
   transform: rotate(10deg);
 }
 
 .labra-social-card--two {
-  top: -4vh;
+  top: 1vh;
   left: 3vw;
   transform: rotate(-12deg);
 }
 
 .labra-social-card--three {
-  top: 25vh;
+  top: 30vh;
   left: 9vw;
   transform: rotate(-8deg);
 }
