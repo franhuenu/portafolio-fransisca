@@ -520,7 +520,7 @@ body.is-projects .project-carousel-controls {
   font-weight: 900;
 }
 
-.branding-project-dots {
+.project-dots {
   position: fixed;
   z-index: 4;
   bottom: 7vh;
@@ -531,15 +531,15 @@ body.is-projects .project-carousel-controls {
   transform: translateX(-50%);
 }
 
-body.is-projects .branding-project-dots:not([hidden]) {
+body.is-projects .project-dots:not([hidden]) {
   display: flex;
 }
 
-.branding-project-dots[hidden] {
+.project-dots[hidden] {
   display: none;
 }
 
-.branding-project-dots span {
+.project-dots span {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -547,7 +547,7 @@ body.is-projects .branding-project-dots:not([hidden]) {
   transition: background-color 250ms ease;
 }
 
-.branding-project-dots span.is-current {
+.project-dots span.is-current {
   background: #274456;
 }
 
@@ -1090,6 +1090,32 @@ body.is-about .about-resources {
   transform: scale(1.1);
 }
 
+.project-card--the-road {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.project-image--the-road {
+  position: absolute;
+  top: 20vh;
+  left: 8vw;
+  width: 26vw;
+  height: auto;
+  max-width: none;
+  transform: rotate(2deg) scale(1.05);
+  transform-origin: center;
+  transition: transform 400ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-image--the-road:hover {
+    transform: rotate(4deg) scale(1.1);
+  }
+}
+
 /* AL PASAR EL MOUSE */
 @media (hover: hover) and (pointer: fine) {
   .project-image--branding:hover {
@@ -1141,6 +1167,10 @@ body.is-about .about-resources {
     top: 24vh;
   }
 
+  .project-image--the-road {
+    top: 24vh;
+  }
+
   .project-info--branding {
     top: 55vh;
     left: 33vw;
@@ -1167,6 +1197,21 @@ body.is-about .about-resources {
 
   .project-image--labra {
     margin-top: 18px;
+  }
+
+  .project-card--the-road {
+    position: relative;
+    height: auto;
+  }
+
+  .project-image--the-road {
+    position: static;
+    display: block;
+    width: auto;
+    max-width: 94%;
+    max-height: 43svh;
+    margin: 18px auto 0;
+    transform: none;
   }
 
   .project-info--branding {

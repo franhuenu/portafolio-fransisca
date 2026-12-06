@@ -7,12 +7,15 @@
     <meta name="description" content="Labra: identidad visual para visibilizar los oficios de Huechuraba.">
     <title>Labra — Fransisca Huenullán</title>
     <link rel="stylesheet" href="style.css?v=63">
-    <link rel="stylesheet" href="project-detail.css?v=20">
-    <script src="project-detail.js?v=13" defer></script>
+    <link rel="stylesheet" href="project-detail.css?v=22">
+    <link rel="stylesheet" href="labra.css?v=34">
+    <script src="project-detail.js?v=14" defer></script>
+    <script src="branding-project-navigation.js?v=1" defer></script>
     <script src="project-scroll.js?v=9" defer></script>
     <script src="project-fit.js?v=3" defer></script>
+    <script src="31-minutos-sidebar.js?v=2" defer></script>
   </head>
-  <body class="project-detail-page is-projects">
+  <body class="project-detail-page labra-sidebar-position is-projects">
     <div class="paper" aria-hidden="true"></div>
     <img class="shadows" src="assets_images/Copia de Solemne 02_Manual de Marca_Fransisca Huenullán (1).png" alt="" aria-hidden="true">
     <img class="project-shadows" src="assets_images/Copia de Solemne 02_Manual de Marca_Fransisca Huenullán (5).png" alt="" aria-hidden="true">
@@ -36,17 +39,38 @@
     </nav>
 
     <main class="project-detail" aria-label="Proyecto Labra">
-      <aside class="detail-sidebar" aria-label="Información del proyecto">
+      <aside class="detail-sidebar" aria-label="Información de Labra">
         <dl class="detail-team">
-          <dt>Proyecto</dt>
-          <dd>Identidad visual<br>Huechuraba</dd>
+          <dt>Equipo</dt>
+          <dd>Fransisca Huenullán<br>Alinette Galdames<br>Constanza Díaz</dd>
         </dl>
         <dl class="detail-resources">
-          <dt>Área</dt>
-          <dd>Branding</dd>
-          <dt>Enfoque</dt>
-          <dd>Oficios y creación artesanal</dd>
+          <dt>Herramientas</dt>
+          <dd>Adobe Illustrator<br>Adobe Photoshop<br>Adobe InDesign</dd>
+          <dt>Institución</dt>
+          <dd>UNIACC, proyecto universitario</dd>
+          <dt>Agrupación</dt>
+          <dd>Arpilleras de Huechuraba</dd>
+          <dt>Año</dt>
+          <dd>2026</dd>
         </dl>
+        <section class="arcana-role-panel" data-project-role-panel aria-label="Roles del equipo" hidden>
+          <div class="arcana-role-first">
+            <h2>Roles del equipo</h2>
+            <dl class="arcana-role-list">
+              <dt class="arcana-role-person">Fransisca Huenullán</dt>
+              <dd>Recursos gráficos.<br>Diseño de RRSS.</dd>
+            </dl>
+          </div>
+          <dl class="arcana-role-list arcana-role-list--remaining">
+            <dt>Alinette Galdames</dt>
+            <dd>Retoque fotográfico.<br>Diseño de página web.</dd>
+            <dt>Constanza Díaz</dt>
+            <dd>Dirección de arte.<br>Preparación de archivos.</dd>
+            <dt>Roles compartidos</dt>
+            <dd>Investigación<br>Conceptualización<br>Identidad visual<br>Mokups<br>Packaging<br>Manual de marca</dd>
+          </dl>
+        </section>
       </aside>
 
       <nav class="project-end-navigation" aria-label="Navegación entre proyectos" hidden inert>
@@ -58,22 +82,76 @@
 
       <div class="detail-window" tabindex="0" aria-label="Pantallas del proyecto. Usa las flechas para desplazarte">
         <div class="detail-track">
-          <section class="detail-screen detail-screen--presentation" id="presentacion" aria-label="Presentación de Labra">
+          <section class="detail-screen detail-screen--presentation" id="presentacion" aria-label="Presentación y manual de identidad visual">
             <div class="detail-screen-content">
-              <figure class="detail-manual">
-                <img class="project-detail-image" src="assets_images/labra.png" alt="Artesana trabajando en una pieza textil, parte de la identidad visual de Labra">
-                <figcaption>Labra — identidad visual de los oficios de Huechuraba</figcaption>
-              </figure>
-              <section class="detail-summary" aria-labelledby="project-title">
-                <div class="detail-heading">
-                  <span>Proyecto</span>
-                  <h1 id="project-title">Labra</h1>
+            <figure class="detail-manual">
+              <video class="project-detail-video" autoplay muted loop playsinline preload="metadata" width="1920" height="1080" aria-label="Manual de Identidad Visual de Labra">
+                <source src="assets_images/Manual%20de%20marca%20LABRA.mp4" type="video/mp4">
+                Tu navegador no puede reproducir el video del Manual de Identidad Visual de Labra.
+              </video>
+              <figcaption>Manual de marca LABRA, desarrollo de identidad visual</figcaption>
+            </figure>
+
+            <div class="detail-identities" role="group" aria-label="Logotipo de Labra">
+              <figure class="detail-identity detail-identity--proposal">
+                <div class="detail-logo-space">
+                  <img src="assets_images/logotipo%20labras.png" alt="Logotipo de Labra">
                 </div>
-                <p>Labra es una identidad territorial que visibiliza los oficios de Huechuraba mediante un sistema gráfico flexible, valorando la singularidad de cada creación artesanal.</p>
-              </section>
+                <figcaption>Logotipo de Labra</figcaption>
+              </figure>
+            </div>
+
+            <section class="detail-summary" aria-labelledby="project-title">
+              <div class="detail-heading">
+                <span>Proyecto</span>
+                <h1 id="project-title">LABRA</h1>
+              </div>
+              <p>Identidad visual de Labra, inspirada en los oficios artesanales y la cultura de Huechuraba. Incluye el diseño del logotipo, sistema gráfico, aplicaciones de marca y sistema de packaging, destacando la singularidad de cada creación.</p>
+            </section>
             </div>
           </section>
 
+          <section class="detail-screen detail-screen--vinyl" id="vinilo" aria-label="Aplicaciones de marca de Labra" aria-hidden="true" inert>
+            <div class="detail-screen-content">
+            <div class="vinyl-copy labra-vinyl-copy">
+              <h2 id="vinyl-title">Diseño de redes sociales</h2>
+              <p>Desarrollo de la identidad digital de Labra mediante el diseño de publicaciones, historias y recursos gráficos para Instagram, manteniendo la coherencia visual y promoviendo los oficios artesanales de Huechuraba.</p>
+            </div>
+
+            <div class="labra-social-mockups" role="group" aria-label="Publicaciones para redes sociales de Labra">
+              <img class="labra-social-card labra-social-card--one" src="assets_images/1.png" alt="Publicación de Labra: Talleres de oficio">
+              <img class="labra-social-card labra-social-card--two" src="assets_images/2.png" alt="Publicación de Labra: Cada pieza tiene su historia">
+              <img class="labra-social-card labra-social-card--three" src="assets_images/3.png" alt="Publicación de Labra: Manos que crean historias">
+            </div>
+
+            <figure class="vinyl-packaging labra-device-mockup">
+              <div class="vinyl-packaging-art">
+                <img class="vinyl-cover" src="assets_images/Labra_%20Artesan%C3%ADa,%20Historia%20y%20Territorio.png" alt="Mockups Labra en un telefono, publicaciones de Instagram y computador portatil">
+              </div>
+              <figcaption>Redes sociales | Aplicación de la identidad digital de Labra</figcaption>
+            </figure>
+
+            </div>
+          </section>
+
+          <section class="detail-screen labra-packaging-screen" id="pagina-3" aria-label="Sistema de packaging de Labra" aria-hidden="true" inert>
+            <div class="detail-screen-content">
+              <figure class="labra-packaging-main">
+                <img src="assets_images/pacaking.png" alt="Packaging de Labra con bolsa textil, envases, envoltorio y llavero" data-project-fit>
+                <figcaption>PACKAGING | <br>  Sistema de envases y <br>etiquetas de Labra.</figcaption>
+              </figure>
+              <figure class="labra-invitation-cards">
+                <div class="labra-invitation-art">
+                  <img src="assets_images/tarjeta%20%282%29.png " alt="Tarjeta de invitación de Labra con gráfica de talleres de oficio">
+                  <img src="assets_images/tarjeta.png" alt="Tarjeta de invitación de Labra con gráfica artesanal">
+                </div>
+                <figcaption>Tarjeta de invitación | Aplicación visual de Labra</figcaption>
+              </figure>
+              <section class="labra-packaging-copy" aria-label="Descripción del packaging de Labra">
+                <p>Desarrollo de un sistema de packaging adaptable a los distintos oficios de Labra, diseñado para proteger cada pieza artesanal. Sus envases y etiquetas refuerzan la identidad visual de la marca, destacando la autoría, la historia y el reconocimiento de cada creación.</p>
+              </section>
+            </div>
+          </section>
           <section class="detail-screen detail-screen--contact detail-contact-screen contact-section project-contact-screen" id="contactos" aria-label="Contactos" aria-hidden="true" inert>
             <p class="contact-quote">“Cada palabra da forma<br>a una intención.”</p>
             <div class="contact-content">

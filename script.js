@@ -7,6 +7,7 @@
   const phrase = document.querySelector(".home-phrase");
   const projectCategories = Array.from(document.querySelectorAll("[data-project-category]"));
   const brandingProjectDots = document.querySelector(".branding-project-dots");
+  const uxuiProjectDots = document.querySelector(".uxui-project-dots");
   const projectCards = Array.from(document.querySelectorAll(".project-card[data-category]"));
   const projectCarouselButtons = Array.from(document.querySelectorAll("[data-project-direction]"));
   const projectMenu = document.querySelector(".navigation-projects");
@@ -80,6 +81,11 @@
     brandingProjectDots.hidden = activePage !== 1 || activeCategory !== "branding";
     brandingProjectDots.setAttribute("aria-label", `Proyecto ${activeProjectIndex + 1} de ${projectsForCategory("branding").length}`);
     brandingProjectDots.querySelectorAll("span").forEach((dot, index) => {
+      dot.classList.toggle("is-current", index === activeProjectIndex);
+    });
+    uxuiProjectDots.hidden = activePage !== 1 || activeCategory !== "uxui";
+    uxuiProjectDots.setAttribute("aria-label", `Proyecto ${activeProjectIndex + 1} de ${projectsForCategory("uxui").length}`);
+    uxuiProjectDots.querySelectorAll("span").forEach((dot, index) => {
       dot.classList.toggle("is-current", index === activeProjectIndex);
     });
     projectMenuLinks.forEach((link) => {

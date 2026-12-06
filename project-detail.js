@@ -5,6 +5,10 @@
   const projectMenuLinks = Array.from(document.querySelectorAll("[data-project-menu-category]"));
   let projectMenuOpenedByHover = false;
 
+  document.querySelectorAll("video").forEach((video) => {
+    video.playbackRate = 2;
+  });
+
   const setProjectMenuOpen = (isOpen) => {
     projectSubmenu.hidden = !isOpen;
     projectMenuTrigger.setAttribute("aria-expanded", String(isOpen));
@@ -218,6 +222,7 @@
       enlargedMedia.controls = true;
       enlargedMedia.autoplay = true;
       enlargedMedia.playsInline = true;
+      enlargedMedia.playbackRate = media.playbackRate;
       enlargedMedia.addEventListener("loadedmetadata", () => {
         if (Number.isFinite(media.currentTime)) enlargedMedia.currentTime = media.currentTime;
       }, { once: true });
@@ -277,6 +282,7 @@
   video.autoplay = !hasSound;
   video.loop = true;
   video.playsInline = true;
+  video.playbackRate = Number(video.dataset.playbackRate) || 2;
 
   const resumeVideo = () => {
     if (hasSound && (document.hidden || videoScreen?.getAttribute("aria-hidden") === "true")) {

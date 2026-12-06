@@ -1,0 +1,317 @@
+.labra-sidebar-position .detail-resources {
+  top: 57vh;
+  row-gap: 4vh;
+}
+
+.labra-sidebar-position .detail-identities {
+  left: calc(36.5vw - var(--detail-content-left));
+  grid-template-columns: 22vw;
+}
+
+.labra-sidebar-position .detail-logo-space img {
+  height: min(16.2vh, calc(22vw * 831 / 1019));
+}
+
+.labra-social-mockups {
+  position: absolute;
+  top: 19vh;
+  left: calc(70vw - var(--detail-content-left));
+  width: 36vw;
+  height: 60vh;
+}
+
+.labra-social-card {
+  position: absolute;
+  display: block;
+  width: 12.5vw;
+  height: auto;
+  border-radius: 1.1vw;
+  box-shadow: 0 2px 7px rgb(30 25 20 / 16%);
+}
+
+.labra-social-card--one {
+  top: 2vh;
+  left: 17vw;
+  transform: rotate(10deg);
+}
+
+.labra-social-card--two {
+  top: -4vh;
+  left: 3vw;
+  transform: rotate(-12deg);
+}
+
+.labra-social-card--three {
+  top: 25vh;
+  left: 9vw;
+  transform: rotate(-8deg);
+}
+/* Transición suave */
+.labra-social-card {
+  transition: transform 0.45s ease-in-out;
+}
+
+/* Tarjeta derecha */
+.labra-social-mockups:hover .labra-social-card--one {
+  transform: translate(15px, -5px) rotate(14deg);
+}
+
+/* Tarjeta izquierda */
+.labra-social-mockups:hover .labra-social-card--two {
+  transform: translate(-15px, -5px) rotate(-16deg);
+}
+
+/* Tarjeta inferior */
+.labra-social-mockups:hover .labra-social-card--three {
+  transform: translateY(15px) rotate(-10deg);
+}
+
+.labra-vinyl-copy {
+  left: calc(43vw - var(--detail-content-left));
+  width: 26vw;
+  text-align: right;
+  transform: none;
+}
+
+.labra-vinyl-copy p {
+  width: 20vw;
+  margin-left: auto;
+  text-align: right;
+}
+
+.labra-device-mockup .vinyl-cover {
+  width: 88%;
+  transform: translateX(-2vw);
+}
+
+.labra-packaging-main {
+  position: absolute;
+  top: 12.6vh;
+  left: calc(47.1vw - var(--detail-content-left));
+  width: 37.9vw;
+  margin: 0;
+  transform: translateX(12vw);
+}
+
+.labra-packaging-main img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.labra-packaging-main figcaption {
+  margin-top: 1.2vh;
+  color: #777;
+  font-size: 0.55em;
+  line-height: 1.35;
+  transform: translate(-50px, -100px);
+  text-align: right;
+}
+
+.labra-invitation-cards {
+  position: absolute;
+  top: 66vh;
+  left: calc(27vw - var(--detail-content-left));
+  width: 28vw;
+  margin: 0;
+}
+
+.labra-invitation-art {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.labra-invitation-art img {
+  display: block;
+  width: 35%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 2px 6px rgb(30 25 20 / 18%);
+}
+
+.labra-invitation-art img:first-child {
+  transform: rotate(-12deg);
+}
+
+.labra-invitation-art img:last-child {
+  margin-left: -10%;
+  transform: translateY(1.2vh) rotate(9deg);
+}
+
+.labra-invitation-cards figcaption {
+  margin-top: 1.2vh;
+  color: #777;
+  font-size: 0.55em;
+  line-height: 1.35;
+  transform: translate(85px, 15px);
+}
+/* Transición suave de las invitaciones */
+.labra-invitation-art img {
+  transition: transform 0.45s ease-in-out;
+}
+
+/* Invitación izquierda */
+.labra-invitation-art:hover img:first-child {
+  transform: translateX(-15px) rotate(-16deg);
+}
+
+/* Invitación derecha */
+.labra-invitation-art:hover img:last-child {
+  transform: translate(15px, 1.2vh) rotate(13deg);
+}
+.labra-packaging-copy {
+  position: absolute;
+  top: 75vh;
+  left: calc(72.9vw - var(--detail-content-left));
+  width: 20.4vw;
+  color: #373735;
+  font-size: 0.75em;
+  line-height: 1.3;
+  text-align: right;
+}
+
+.labra-packaging-copy p {
+  margin: 0;
+}
+
+.labra-sidebar-position .arcana-role-panel {
+  position: fixed;
+  top: 41vh;
+  left: 3.9vw;
+  width: 19.7vw;
+  color: #274456;
+  font-size: inherit;
+  line-height: inherit;
+  pointer-events: auto;
+}
+
+.labra-sidebar-position .arcana-role-panel[hidden] {
+  display: none;
+}
+
+.labra-sidebar-position .arcana-role-panel h2 {
+  margin: 0 0 5vh;
+  color: #555;
+  font-size: inherit;
+  font-weight: 500;
+}
+
+.labra-sidebar-position .arcana-role-first {
+  transform: translateY(-16vh);
+}
+
+.labra-sidebar-position .arcana-role-list {
+  display: grid;
+  grid-template-columns: 9.35vw minmax(0, 1fr);
+  row-gap: 3.4vh;
+  margin: 0;
+}
+
+.labra-sidebar-position .arcana-role-list--remaining {
+  margin-top: 3.4vh;
+}
+
+.labra-sidebar-position .arcana-role-list dt {
+  color: #555;
+  font-weight: 500;
+}
+
+.labra-sidebar-position .arcana-role-list dt.arcana-role-person {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.labra-sidebar-position .arcana-role-list dd {
+  min-width: 0;
+  margin: 0;
+  color: #646360;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px), (max-aspect-ratio: 6/5) {
+  .labra-sidebar-position .detail-resources {
+    top: max(300px, 48svh);
+    row-gap: 4px;
+  }
+
+  .labra-sidebar-position .detail-identities {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .labra-sidebar-position .detail-logo-space img {
+    height: 100%;
+  }
+
+  .labra-social-mockups {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    height: auto;
+  }
+
+  .labra-social-card {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
+
+  .labra-social-card--three {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 58%;
+  }
+
+  .labra-vinyl-copy {
+    width: 100%;
+  }
+
+  .labra-device-mockup .vinyl-cover {
+    width: 100%;
+    transform: none;
+  }
+
+  .labra-packaging-screen > .detail-screen-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 18px;
+    padding: max(112px, 15vh) 5.6vw 0 1.8vw;
+  }
+
+  .labra-packaging-main,
+  .labra-invitation-cards,
+  .labra-packaging-copy {
+    position: static;
+    width: 100%;
+  }
+
+  .labra-invitation-cards {
+    max-width: 360px;
+  }
+
+  .labra-packaging-copy {
+    font-size: 1em;
+  }
+
+  .labra-sidebar-position .arcana-role-panel {
+    top: max(190px, 32svh);
+    left: 2vw;
+    width: 36vw;
+  }
+
+  .labra-sidebar-position .arcana-role-panel h2 {
+    margin-bottom: 4svh;
+  }
+
+  .labra-sidebar-position .arcana-role-list {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 5px;
+    row-gap: 2.4svh;
+  }
+
+}
