@@ -58,6 +58,12 @@
   outline-offset: -4px;
 }
 
+@media (hover: none) and (pointer: coarse) and (min-width: 701px) {
+  .detail-window {
+    touch-action: pan-y;
+  }
+}
+
 .detail-track {
   display: flex;
   width: 100%;

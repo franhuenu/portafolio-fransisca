@@ -30,6 +30,7 @@
   let settleTimer;
   let resizeTimer;
   let resizing = false;
+  let touchStart = null;
 
   const clampIndex = (index) => Math.max(0, Math.min(lastIndex, index));
   const indexFromHash = () => screens.findIndex((screen) => `#${screen.id}` === location.hash);
@@ -169,6 +170,26 @@
     navigationTarget = null;
     window.clearTimeout(settleTimer);
   });
+
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch" || mobile.matches) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest("button, a, input, textarea, select, video[controls], [contenteditable='true'], [role='slider'], [data-scroll-native]")) return;
+    touchStart = { x: event.clientX, y: event.clientY };
+  }, { passive: true });
+  viewport.addEventListener("pointerup", (event) => {
+    if (!touchStart || event.pointerType !== "touch") return;
+    const deltaX = event.clientX - touchStart.x;
+    const deltaY = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 45) return;
+
+    if (screens[activeIndex].classList.contains("project-contact-screen")
+      && Math.abs(deltaY) > Math.abs(deltaX)) return;
+    const delta = Math.abs(deltaX) > Math.abs(deltaY) ? deltaX : deltaY;
+    showScreen(activeIndex + (delta < 0 ? 1 : -1));
+  }, { passive: true });
+  viewport.addEventListener("pointercancel", () => { touchStart = null; });
 
   window.addEventListener("resize", normalizeViewportWidth);
 
