@@ -231,7 +231,7 @@
   font-weight: 600;
 }
 
-@media (max-width: 1100px), (max-aspect-ratio: 6/5) {
+@media (max-width: 1100px) and (hover: hover), (max-aspect-ratio: 6/5) {
   .labra-sidebar-position .detail-resources {
     top: max(300px, 48svh);
     row-gap: 4px;

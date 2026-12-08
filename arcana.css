@@ -299,7 +299,7 @@
   transform: translateX(-4vw);
 }
 
-@media (max-width: 1100px), (max-aspect-ratio: 6/5) {
+@media (max-width: 1100px) and (hover: hover), (max-aspect-ratio: 6/5) {
   .arcana-presentation > .detail-screen-content,
   .arcana-investigation > .detail-screen-content {
     display: grid;
