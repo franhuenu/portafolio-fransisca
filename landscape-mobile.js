@@ -2,10 +2,19 @@
   // A page cannot change the browser's "desktop site" setting. On phones,
   // render the same document inside a landscape-sized frame instead. This
   // gives the existing desktop CSS a real landscape viewport to measure.
-  if (window.top !== window.self) return;
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  // Desktop-site mode can give the page a desktop UA and a wider CSS screen.
+  // Keep a generous physical-screen cutoff so touch phones are still found.
+  const smallScreen = Math.min(window.screen.width, window.screen.height) <= 1024;
+  const mobileUserAgent = /Android|iPhone|iPod|Mobile|Windows Phone/i.test(navigator.userAgent)
+    || navigator.userAgentData?.mobile === true;
 
-  const isPhone = window.matchMedia("(pointer: coarse)").matches
-    && Math.min(window.screen.width, window.screen.height) <= 700;
+  if (window.top !== window.self) {
+    if (coarsePointer) installRotatedTouchNavigation();
+    return;
+  }
+
+  const isPhone = coarsePointer && (smallScreen || mobileUserAgent);
   if (!isPhone) return;
 
   document.documentElement.style.cssText += ";width:100%;height:100%;overflow:hidden;visibility:hidden";
@@ -39,4 +48,76 @@
     window.addEventListener("orientationchange", syncViewport, { passive: true });
     window.visualViewport?.addEventListener("resize", syncViewport, { passive: true });
   }, { once: true });
+
+  function installRotatedTouchNavigation() {
+    const scrollSelectors = [".content-window", ".detail-window"];
+    const ignoredTargets = [
+      "a", "button", "input", "textarea", "select", "summary", "video",
+      "[contenteditable='true']", "[role='slider']", "[data-scroll-native]",
+      ".navigation", ".project-media-lightbox",
+    ].join(", ");
+    let gesture = null;
+    let suppressClickUntil = 0;
+
+    const findScrollViewport = (target) => {
+      if (!(target instanceof Element) || target.closest(ignoredTargets)) return null;
+      return target.closest(scrollSelectors.join(", "))
+        || document.querySelector(scrollSelectors.join(", "));
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(scrollSelectors.join(", ")).forEach((viewport) => {
+        viewport.style.touchAction = "none";
+      });
+    }, { once: true });
+
+    document.addEventListener("touchstart", (event) => {
+      if (event.touches.length !== 1) {
+        gesture = null;
+        return;
+      }
+      const viewport = findScrollViewport(event.target);
+      const touch = event.touches[0];
+      gesture = viewport ? {
+        viewport,
+        x: touch.screenX,
+        y: touch.screenY,
+        lastPosition: 0,
+        axis: null,
+        moved: false,
+      } : null;
+    }, { capture: true, passive: true });
+
+    document.addEventListener("touchmove", (event) => {
+      if (!gesture || event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      const deltaX = touch.screenX - gesture.x;
+      const deltaY = touch.screenY - gesture.y;
+      if (!gesture.axis) {
+        if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 10) return;
+        gesture.axis = Math.abs(deltaY) >= Math.abs(deltaX) ? "y" : "x";
+      }
+
+      if (!event.cancelable) return;
+      event.preventDefault();
+      const position = gesture.axis === "y" ? deltaY : deltaX;
+      const movement = position - gesture.lastPosition;
+      gesture.viewport.scrollLeft -= movement;
+      gesture.lastPosition = position;
+      gesture.moved = true;
+    }, { capture: true, passive: false });
+
+    const finishGesture = () => {
+      if (gesture?.moved) suppressClickUntil = performance.now() + 350;
+      gesture = null;
+    };
+    document.addEventListener("touchend", finishGesture, { capture: true, passive: true });
+    document.addEventListener("touchcancel", finishGesture, { capture: true, passive: true });
+    document.addEventListener("click", (event) => {
+      if (performance.now() > suppressClickUntil) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressClickUntil = 0;
+    }, true);
+  }
 })();
