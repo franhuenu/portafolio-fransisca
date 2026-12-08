@@ -84,16 +84,11 @@
       }
       const viewport = findScrollViewport(event.target);
       const touch = event.touches[0];
-      let rotated = false;
-      try {
-        rotated = window.parent.matchMedia("(orientation: portrait)").matches;
-      } catch {
-        rotated = false;
-      }
       gesture = viewport ? {
         viewport,
-        axis: rotated ? "y" : "x",
-        startPosition: rotated ? touch.screenY : touch.screenX,
+        startX: touch.screenX,
+        startY: touch.screenY,
+        axis: null,
         moved: false,
       } : null;
     }, { capture: true, passive: true });
@@ -101,8 +96,13 @@
     document.addEventListener("touchmove", (event) => {
       if (!gesture || event.touches.length !== 1) return;
       const touch = event.touches[0];
-      const position = gesture.axis === "y" ? touch.screenY : touch.screenX;
-      const distance = position - gesture.startPosition;
+      const deltaX = touch.screenX - gesture.startX;
+      const deltaY = touch.screenY - gesture.startY;
+      if (!gesture.axis) {
+        if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 10) return;
+        gesture.axis = Math.abs(deltaY) > Math.abs(deltaX) ? "y" : "x";
+      }
+      const distance = gesture.axis === "y" ? deltaY : deltaX;
       if (Math.abs(distance) < 10) return;
       if (!event.cancelable) return;
       event.preventDefault();
@@ -125,11 +125,12 @@
       viewport.scrollTo({ left: screens[nextIndex].offsetLeft, behavior: "smooth" });
     };
 
-    const finishGesture = () => {
+    const finishGesture = (event) => {
       if (gesture?.moved) {
+        const touch = event.changedTouches?.[0];
         const distance = gesture.axis === "y"
-          ? gesture.lastTouchY - gesture.startPosition
-          : gesture.lastTouchX - gesture.startPosition;
+          ? touch.screenY - gesture.startY
+          : touch.screenX - gesture.startX;
         if (Math.abs(distance) >= 36) {
           goToAdjacentScreen(gesture.viewport, distance);
           suppressClickUntil = performance.now() + 350;
@@ -138,11 +139,6 @@
       gesture = null;
     };
 
-    document.addEventListener("touchmove", (event) => {
-      if (!gesture || event.touches.length !== 1) return;
-      gesture.lastTouchX = event.touches[0].screenX;
-      gesture.lastTouchY = event.touches[0].screenY;
-    }, { capture: true, passive: true });
     document.addEventListener("touchend", finishGesture, { capture: true, passive: true });
     document.addEventListener("touchcancel", finishGesture, { capture: true, passive: true });
     document.addEventListener("click", (event) => {
