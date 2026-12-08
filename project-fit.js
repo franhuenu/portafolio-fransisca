@@ -20,6 +20,13 @@
 
   const fitScreens = () => {
     scheduledFrame = 0;
+    if (window.matchMedia("(hover: none) and (pointer: coarse)").matches) {
+      screens.forEach((screen) => {
+        const stage = screen.querySelector(":scope > .detail-screen-content");
+        if (stage) stage.style.transform = "none";
+      });
+      return;
+    }
     const footerReserve = Math.max(48, window.innerHeight * 0.06);
     const headerReserve = Math.max(72, window.innerHeight * 0.12);
 
