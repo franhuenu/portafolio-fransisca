@@ -77,12 +77,6 @@
         || document.querySelector(scrollSelectors.join(", "));
     };
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.querySelectorAll(scrollSelectors.join(", ")).forEach((viewport) => {
-        viewport.style.touchAction = "none";
-      });
-    }, { once: true });
-
     document.addEventListener("touchstart", (event) => {
       if (event.touches.length !== 1) {
         gesture = null;
@@ -90,12 +84,16 @@
       }
       const viewport = findScrollViewport(event.target);
       const touch = event.touches[0];
+      let rotated = false;
+      try {
+        rotated = window.parent.matchMedia("(orientation: portrait)").matches;
+      } catch {
+        rotated = false;
+      }
       gesture = viewport ? {
         viewport,
-        x: touch.screenX,
-        y: touch.screenY,
-        lastPosition: 0,
-        axis: null,
+        axis: rotated ? "y" : "x",
+        startPosition: rotated ? touch.screenY : touch.screenX,
         moved: false,
       } : null;
     }, { capture: true, passive: true });
@@ -103,26 +101,48 @@
     document.addEventListener("touchmove", (event) => {
       if (!gesture || event.touches.length !== 1) return;
       const touch = event.touches[0];
-      const deltaX = touch.screenX - gesture.x;
-      const deltaY = touch.screenY - gesture.y;
-      if (!gesture.axis) {
-        if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 10) return;
-        gesture.axis = Math.abs(deltaY) >= Math.abs(deltaX) ? "y" : "x";
-      }
-
+      const position = gesture.axis === "y" ? touch.screenY : touch.screenX;
+      const distance = position - gesture.startPosition;
+      if (Math.abs(distance) < 10) return;
       if (!event.cancelable) return;
       event.preventDefault();
-      const position = gesture.axis === "y" ? deltaY : deltaX;
-      const movement = position - gesture.lastPosition;
-      gesture.viewport.scrollLeft -= movement;
-      gesture.lastPosition = position;
       gesture.moved = true;
     }, { capture: true, passive: false });
 
+    const goToAdjacentScreen = (viewport, distance) => {
+      const screens = viewport.matches(".detail-window")
+        ? Array.from(viewport.querySelectorAll(".detail-screen"))
+        : Array.from(document.querySelectorAll(".page"));
+      if (!screens.length) return;
+      const currentIndex = screens.reduce((nearest, screen, index) => (
+        Math.abs(screen.offsetLeft - viewport.scrollLeft)
+          < Math.abs(screens[nearest].offsetLeft - viewport.scrollLeft)
+          ? index
+          : nearest
+      ), 0);
+      const direction = distance < 0 ? 1 : -1;
+      const nextIndex = Math.max(0, Math.min(screens.length - 1, currentIndex + direction));
+      viewport.scrollTo({ left: screens[nextIndex].offsetLeft, behavior: "smooth" });
+    };
+
     const finishGesture = () => {
-      if (gesture?.moved) suppressClickUntil = performance.now() + 350;
+      if (gesture?.moved) {
+        const distance = gesture.axis === "y"
+          ? gesture.lastTouchY - gesture.startPosition
+          : gesture.lastTouchX - gesture.startPosition;
+        if (Math.abs(distance) >= 36) {
+          goToAdjacentScreen(gesture.viewport, distance);
+          suppressClickUntil = performance.now() + 350;
+        }
+      }
       gesture = null;
     };
+
+    document.addEventListener("touchmove", (event) => {
+      if (!gesture || event.touches.length !== 1) return;
+      gesture.lastTouchX = event.touches[0].screenX;
+      gesture.lastTouchY = event.touches[0].screenY;
+    }, { capture: true, passive: true });
     document.addEventListener("touchend", finishGesture, { capture: true, passive: true });
     document.addEventListener("touchcancel", finishGesture, { capture: true, passive: true });
     document.addEventListener("click", (event) => {
