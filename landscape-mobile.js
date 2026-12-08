@@ -10,6 +10,18 @@
     || navigator.userAgentData?.mobile === true;
 
   if (window.top !== window.self) {
+    const frame = window.frameElement;
+    const viewportMeta = document.querySelector('meta[name="viewport"]');
+    const syncEmbeddedViewport = () => {
+      if (!frame || !viewportMeta) return;
+      const width = Math.round(frame.getBoundingClientRect().width);
+      if (width > 0) {
+        viewportMeta.content = `width=${width}, initial-scale=1, viewport-fit=cover`;
+      }
+    };
+    syncEmbeddedViewport();
+    window.addEventListener("resize", syncEmbeddedViewport, { passive: true });
+    window.addEventListener("orientationchange", syncEmbeddedViewport, { passive: true });
     if (coarsePointer) installRotatedTouchNavigation();
     return;
   }
