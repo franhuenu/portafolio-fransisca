@@ -35,6 +35,7 @@
   let resizeTimer;
   let navigationTarget = null;
   let projectMenuOpenedByHover = false;
+  let touchStart = null;
 
   const projectsForCategory = (category) => projectCards.filter((card) => card.dataset.category === category);
 
@@ -389,7 +390,23 @@
     }, 100);
   });
 
-  contentWindow.addEventListener("pointerdown", () => { navigationTarget = null; });
+  contentWindow.addEventListener("pointerdown", (event) => {
+    navigationTarget = null;
+    if (event.pointerType !== "touch" || window.matchMedia("(max-width: 700px)").matches) return;
+    touchStart = { x: event.clientX, y: event.clientY };
+  }, { passive: true });
+  contentWindow.addEventListener("pointerup", (event) => {
+    if (!touchStart || event.pointerType !== "touch") return;
+    const deltaX = event.clientX - touchStart.x;
+    const deltaY = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 45) return;
+    // En modo escritorio de algunos navegadores móviles, la página no activa
+    // el desplazamiento táctil nativo. El gesto cambia a la pantalla vecina.
+    if (Math.abs(deltaX) > Math.abs(deltaY)) showPage(activePage + (deltaX < 0 ? 1 : -1));
+    else showPage(activePage + (deltaY < 0 ? 1 : -1));
+  }, { passive: true });
+  contentWindow.addEventListener("pointercancel", () => { touchStart = null; });
 
   // Conservar la sección activa al rotar el teléfono o redimensionar la ventana.
   new ResizeObserver(() => {
