@@ -401,10 +401,20 @@
     const deltaY = event.clientY - touchStart.y;
     touchStart = null;
     if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 45) return;
-    // En modo escritorio de algunos navegadores móviles, la página no activa
-    // el desplazamiento táctil nativo. El gesto cambia a la pantalla vecina.
-    if (Math.abs(deltaX) > Math.abs(deltaY)) showPage(activePage + (deltaX < 0 ? 1 : -1));
-    else showPage(activePage + (deltaY < 0 ? 1 : -1));
+    if (activePage === 1 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      const category = displayedCategory;
+      const categoryProjects = projectsForCategory(category);
+      const currentIndex = projectIndexByCategory.get(category) || 0;
+      const nextIndex = currentIndex + (deltaX < 0 ? 1 : -1);
+      if (nextIndex >= 0 && nextIndex < categoryProjects.length) {
+        projectIndexByCategory.set(category, nextIndex);
+        previewCategory = null;
+        updateProjectCategory();
+      }
+      return;
+    }
+    // Los gestos verticales recorren las pantallas incluso en modo escritorio.
+    if (Math.abs(deltaY) > Math.abs(deltaX)) showPage(activePage + (deltaY < 0 ? 1 : -1));
   }, { passive: true });
   contentWindow.addEventListener("pointercancel", () => { touchStart = null; });
 
