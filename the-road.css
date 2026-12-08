@@ -175,7 +175,7 @@
   text-align: right;
 }
 
-@media (max-width: 1100px) and (hover: hover), (max-aspect-ratio: 6/5), (hover: none) and (pointer: coarse) {
+@media (max-width: 1100px) and (hover: hover), (max-aspect-ratio: 6/5) {
   .the-road-exhibition > .detail-screen-content {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
