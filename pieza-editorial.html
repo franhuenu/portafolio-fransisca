@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#e9e7e4">
+    <meta name="description" content="Pieza editorial desplegable: identidad, proyectos y visión creativa de Fransisca Huenullán.">
+    <title>Pieza editorial — Fransisca Huenullán</title>
+    <link rel="stylesheet" href="style.css?v=66">
+    <link rel="stylesheet" href="project-detail.css?v=23">
+    <link rel="stylesheet" href="pieza-editorial.css?v=9">
+  </head>
+  <body class="editorial-piece-page">
+    <div class="paper" aria-hidden="true"></div>
+    <img class="shadows" src="assets_images/Copia de Solemne 02_Manual de Marca_Fransisca Huenullán (1).png" alt="" aria-hidden="true">
+    <img class="project-shadows" src="assets_images/Copia de Solemne 02_Manual de Marca_Fransisca Huenullán (5).png" alt="" aria-hidden="true">
+    <img class="binding" src="assets_icons/anillado-francisca.svg" alt="" aria-hidden="true">
+    <a class="brand" href="index.html#inicio" aria-label="Fransisca Huenullán, inicio"><img src="assets_icons/isotipo_pulso.svg" alt=""></a>
+    <nav class="navigation" aria-label="Navegación principal">
+      <a href="index.html#proyectos">PROYECTOS</a>
+      <a href="index.html#sobre-mi">SOBRE MÍ</a>
+      <a href="index.html#contactos">CONTACTOS</a>
+    </nav>
+    <main class="editorial-layout">
+      <div class="editorial-track">
+       <section class="editorial-screen" id="presentacion" aria-label="Presentación de la pieza editorial">
+      <aside class="editorial-facts" aria-label="Información de la pieza">
+        <dl><dt>Autopromoción</dt><dd>Marca personal</dd>
+          <dt>Herramientas</dt><dd>Adobe Illustrator<br>Adobe Photoshop<br>Adobe InDesign</dd>
+          <dt>Formato</dt><dd>Portafolio desplegable</dd>
+          <dt>Año</dt><dd>2026</dd></dl>
+      </aside>
+      <figure class="editorial-art">
+        <img src="assets_images/fanzine-animado.gif?v=2" alt="Fanzine desplegable de Fransisca Huenullán animado en una secuencia de apertura y cierre" width="720" height="720">
+      </figure>
+      <div class="editorial-secondary-stack" aria-label="Dos vistas del fanzine superpuestas">
+        <img src="assets_images/escena 1 ed.png" alt="Vista desplegada del fanzine con sus proyectos e identidad personal" width="1200" height="1600">
+        <img src="assets_images/escena 1 ed.png" alt="" aria-hidden="true" width="1200" height="1600">
+      </div>
+      <section class="editorial-description" aria-labelledby="editorial-title">
+        <div class="editorial-heading"><span>Concepto</span><h1 id="editorial-title">Una identidad que se despliega</h1></div>
+        <p>Fanzine editorial desplegable que presenta mi identidad, proyectos y visión creativa, transformando el portafolio en una experiencia visual, interactiva y tangible.</p>
+      </section>
+       </section>
+       <section class="editorial-screen editorial-contact-screen" id="contactos" aria-label="Contactos">
+         <div class="editorial-contact-window detail-window">
+           <section class="detail-screen contact-section project-contact-screen" aria-label="Contactos">
+             <p class="contact-quote">“Cada palabra da forma<br>a una intención.”</p>
+             <div class="contact-content">
+               <h2 class="contact-title">CONTÁCTAME</h2>
+               <dl class="contact-details">
+                 <dt class="contact-label">E-MAIL</dt><dd class="contact-value"><a href="mailto:huenullan63@gmail.com">huenullan63@gmail.com</a></dd>
+                 <dt class="contact-label">REDES</dt><dd class="contact-value contact-socials"><a href="https://www.instagram.com/fihg.diseno/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.behance.net/" target="_blank" rel="noopener noreferrer">Behance</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></dd>
+               </dl>
+             </div>
+           </section>
+         </div>
+         <nav class="project-end-navigation editorial-end-navigation" aria-label="Volver al portafolio" hidden inert>
+           <a class="project-end-link" href="index.html#inicio">← VOLVER AL INICIO</a>
+           <a class="project-end-link" href="index.html#sobre-mi">← VOLVER A SOBRE MÍ</a>
+         </nav>
+       </section>
+      </div>
+    </main>
+    <p class="edition">MDM — 2026</p>
+    <script>
+      const editorialViewport = document.querySelector('.editorial-layout');
+      const endNavigation = document.querySelector('.editorial-end-navigation');
+      let editorialWheelLocked = false;
+      const setEditorialScreen = () => {
+        const onContacts = editorialViewport.scrollLeft >= editorialViewport.clientWidth / 2;
+        document.body.classList.toggle('is-contacts', onContacts);
+        endNavigation.hidden = !onContacts;
+        endNavigation.inert = !onContacts;
+      };
+      editorialViewport.addEventListener('wheel', (event) => {
+        if (window.matchMedia('(max-width: 700px)').matches || editorialWheelLocked) return;
+        const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+        if (!delta) return;
+        event.preventDefault();
+        editorialWheelLocked = true;
+        editorialViewport.scrollTo({ left: delta > 0 ? editorialViewport.clientWidth : 0, behavior: 'smooth' });
+        window.setTimeout(() => { editorialWheelLocked = false; }, 750);
+      }, { passive: false });
+      editorialViewport.addEventListener('scroll', setEditorialScreen, { passive: true });
+      setEditorialScreen();
+    </script>
+  </body>
+</html>
